@@ -1,0 +1,147 @@
+{
+  "members": [
+    {
+      "id": "agam",
+      "name": "Agam",
+      "role": "Club President",
+      "bio": "Final-year Computer Science student. AWS Solutions Architect Professional certified. Previously interned at Atlassian on their infrastructure team.",
+      "certifications": ["SAP", "CCP"],
+      "initials": "PM",
+      "rgb": "107,63,212",
+      "image": "/team-pics/Agam-Johal-Profile.jpeg"
+    },
+    {
+      "id": "kaavya",
+      "name": "Kaavya",
+      "role": "Vice President",
+      "bio": "Software Engineering student specialising in distributed systems. AWS Developer Associate certified. Building developer tooling at a Melbourne startup.",
+      "certifications": ["DVA", "CCP"],
+      "initials": "KA",
+      "rgb": "59,130,246",
+      "image": "/team-pics/Kavya.jpeg"
+    },
+    {
+      "id": "suri",
+      "name": "Suri",
+      "role": "Chief Technical Officer",
+      "bio": "TBD",
+      "certifications": ["TBD"],
+      "initials": "SS",
+      "rgb": "16,185,129",
+      "image": "/team-pics/Suri.jpeg"
+    },
+    {
+      "id": "sabi",
+      "name": "Sabi",
+      "role": "Secretary",
+      "bio": "TBD",
+      "certifications": ["TBD"],
+      "initials": "SS",
+      "rgb": "16,185,129",
+      "image": "/team-pics/Suri.jpeg"
+    },
+    {
+      "id": "bhairavi",
+      "name": "Bhairavi",
+      "role": "Treasurer",
+      "bio": "TBD",
+      "certifications": ["TBD"],
+      "initials": "B",
+      "rgb": "16,185,129",
+      "image": "/team-pics/Suri.jpeg"
+    },
+    {
+      "id": "krithika",
+      "name": "Krithika",
+      "role": "Events Director",
+      "bio": "TBD",
+      "certifications": ["TBD"],
+      "initials": "KG",
+      "rgb": "16,185,129",
+      "image": "/team-pics/Suri.jpeg"
+    },
+    {
+      "id": "daniel",
+      "name": "Daniel",
+      "role": "Developer",
+      "bio": "TBD",
+      "certifications": ["TBD"],
+      "initials": "SS",
+      "rgb": "120, 189, 242",
+      "image": "/team-pics/Daniel.PNG"
+    },
+    {
+      "id": "shevy",
+      "name": "Shevy",
+      "role": "Marketing Director",
+      "bio": "Information Systems student who makes sure every event runs without a glitch. Coordinates workshops, speaker nights, and club socials across the year.",
+      "certifications": ["CCP"],
+      "initials": "LF",
+      "rgb": "139,92,246",
+      "image": "/team-pics/Shevy.JPG"
+    },
+    {
+      "id": "keshya",
+      "name": "Keshya",
+      "role": "Marketing Subcom",
+      "bio": "Drives social media strategy and content creation, helping grow the club's presence and reach across campus.",
+      "certifications": ["CCP"],
+      "initials": "KE",
+      "rgb": "236,72,153",
+      "image": "/team-pics/Keshya.PNG"
+    }
+  ],
+  "executiveCommittee": [
+    { "memberId": "agam" },
+    { "memberId": "kaavya" },
+    { "memberId": "sabi" },
+    { "memberId": "bhairavi" },
+    { "memberId": "suri" }
+    
+  ],
+  "subcommittees": [
+    {
+      "id": "marketing",
+      "team": "Marketing",
+      "description": "Manage the club's brand, social media, and communications across all channels.",
+      "members": [
+        { "memberId": "keshya" },
+        {
+          "memberId": "shevy",
+          "overrides": {
+            "role": "Marketing Subcom",
+            "bio": "Shapes the club's visual identity and communications, keeping the brand consistent across every event and channel.",
+            "initials": "SH",
+            "rgb": "236,72,153"
+          }
+        }
+      ]
+    },
+    {
+      "id": "events",
+      "team": "Events",
+      "description": "Plan and deliver workshops, networking nights, hackathons, and social events.",
+      "members": [
+        {"memberId" : "krithika"}
+      ]
+    },
+    {
+      "id": "web-dev",
+      "team": "Web Dev",
+      "description": "Design, build, and maintain the club's website and web platform.",
+      "members": [
+        {"memberId" : "suri"},
+        {"memberId" : "daniel"}
+      ]
+    },
+    {
+      "id": "tech",
+      "team": "Tech",
+      "description": "Build and maintain the club's technical infrastructure, tools, and workshop content.",
+      "members": [
+        {"memberId" : "suri"},
+        {"memberId" : "daniel"}
+      ]
+    }
+  ]
+}

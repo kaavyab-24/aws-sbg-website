@@ -1,17 +1,7 @@
+
 "use client";
 
-import { LinkedinLogo, GithubLogo } from "@phosphor-icons/react";
 import { useState } from "react";
-
-const HOVER_BORDER_OPACITY = 0.4;
-const HOVER_SHADOW_OPACITY = 0.1;
-const HOVER_SHADOW_BLUR = 30;
-const IMAGE_BG_OPACITY = 0.08;
-const AVATAR_BG_OPACITY = 0.12;
-
-function rgba(rgb: string, opacity: number) {
-  return `rgba(${rgb},${opacity})`;
-}
 
 interface TeamCardProps {
   name: string;
@@ -21,16 +11,18 @@ interface TeamCardProps {
   initials: string;
   rgb: string;
   image?: string;
+  imagePosition?: string;
+  variant?: "featured" | "standard";
 }
 
 const certLabels: Record<string, string> = {
   CCP: "Cloud Practitioner",
-  SAA: "Solutions Architect Assoc.",
-  SAP: "Solutions Architect Pro",
+  SAA: "Solutions Architect Associate",
+  SAP: "Solutions Architect Professional",
   DVA: "Developer Associate",
-  DOP: "DevOps Engineer Pro",
-  MLS: "ML Specialty",
-  ANS: "Advanced Networking",
+  DOP: "DevOps Engineer Professional",
+  MLS: "Machine Learning Specialty",
+  ANS: "Advanced Networking Specialty",
   SCS: "Security Specialty",
 };
 
@@ -42,86 +34,130 @@ export default function TeamCard({
   initials,
   rgb,
   image,
+  imagePosition = "center 30%",
+  variant = "standard",
 }: TeamCardProps) {
   const [hovered, setHovered] = useState(false);
+  const featured = variant === "featured";
 
   return (
-    <div
-      className="rounded-2xl overflow-hidden transition-all duration-300 flex flex-row h-full"
+    <article
+      className={`group relative flex h-full overflow-hidden rounded-2xl border transition-all duration-300 ${
+        featured ? "flex-col sm:flex-row" : "flex-col"
+      }`}
       style={{
         background: "var(--color-card)",
-        border: `1px solid ${hovered ? rgba(rgb, HOVER_BORDER_OPACITY) : "var(--color-border)"}`,
+        borderColor: hovered
+          ? `rgba(${rgb}, 0.5)`
+          : "var(--color-border)",
         boxShadow: hovered
-          ? `0 0 ${HOVER_SHADOW_BLUR}px ${rgba(rgb, HOVER_SHADOW_OPACITY)}`
-          : "none",
+          ? `0 16px 45px rgba(${rgb}, 0.13)`
+          : "0 5px 24px rgba(0,0,0,0.08)",
       }}
       onMouseEnter={() => setHovered(true)}
       onMouseLeave={() => setHovered(false)}
     >
-      {/* Image — fixed width, full height */}
+      {/* Portrait */}
       <div
-        className="w-36 shrink-0 overflow-hidden"
-        style={{ background: rgba(rgb, IMAGE_BG_OPACITY) }}
+        className={`relative shrink-0 overflow-hidden ${
+          featured
+            ? "h-64 w-full sm:h-auto sm:min-h-[340px] sm:w-[43%]"
+            : "h-64 w-full"
+        }`}
+        style={{ background: `rgba(${rgb}, 0.12)` }}
       >
         {image ? (
           <img
             src={image}
             alt={name}
-            className="w-full h-full object-cover object-center"
+            loading="lazy"
+            className="absolute inset-0 h-full w-full object-cover transition-transform duration-700 group-hover:scale-105"
+            style={{
+              objectPosition: imagePosition,
+            }}
           />
         ) : (
           <div
-            className="w-full h-full flex items-center justify-center text-3xl font-bold"
+            className="flex h-full min-h-[220px] items-center justify-center text-6xl font-semibold"
             style={{
-              background: rgba(rgb, AVATAR_BG_OPACITY),
-              color: rgba(rgb, 1),
+              background: `linear-gradient(145deg, rgba(${rgb}, 0.24), rgba(${rgb}, 0.04))`,
+              color: `rgba(${rgb}, 1)`,
             }}
           >
             {initials}
           </div>
         )}
+
+        {/* Image overlay */}
+        <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-[#100B1D]/70 via-transparent to-transparent" />
+
+        {featured && (
+          <div className="absolute left-5 top-5 rounded-full border border-white/20 bg-black/30 px-3 py-1.5 text-[10px] font-semibold uppercase tracking-[0.18em] text-white backdrop-blur-md">
+            Leadership
+          </div>
+        )}
+
+        {/* Individual accent */}
+        <div
+          className="absolute bottom-5 left-5 h-1 w-12 rounded-full"
+          style={{ background: `rgba(${rgb}, 0.95)` }}
+        />
       </div>
 
-      {/* Content */}
-      <div className="p-5 flex flex-col gap-3 flex-1 min-w-0">
-        {/* Name and role */}
+      {/* Details */}
+      <div
+        className={`flex min-w-0 flex-1 flex-col ${
+          featured ? "p-6 sm:p-8 lg:p-9" : "p-5 sm:p-6"
+        }`}
+      >
         <div>
+          <p className="mb-2 text-[10px] font-semibold uppercase tracking-[0.18em] text-muted">
+            {featured ? "Meet the leadership" : "Committee member"}
+          </p>
+
           <h3
-            className="font-semibold tracking-tight"
-            style={{ color: "#F0ECFF" }}
+            className={`font-semibold tracking-[-0.04em] text-primary ${
+              featured ? "text-3xl md:text-4xl" : "text-xl"
+            }`}
           >
             {name}
           </h3>
+
           {role && (
-            <p
-              className="text-xs font-medium mt-0.5"
-              style={{ color: "#8B5CF6" }}
-            >
+            <p className="mt-2 text-xs font-semibold uppercase tracking-[0.13em] text-accent">
               {role}
             </p>
           )}
         </div>
 
-        {/* Bio */}
         {bio && (
-          <p className="text-sm leading-relaxed" style={{ color: "#5C5275" }}>
+          <p
+            className={`mt-5 leading-[1.8] text-secondary ${
+              featured ? "text-sm md:text-base" : "text-sm"
+            }`}
+          >
             {bio}
           </p>
         )}
 
-        {/* Cert badges */}
-        <div className="flex flex-wrap gap-1.5 mt-auto">
-          {certifications.map((cert) => (
-            <span
-              key={cert}
-              title={certLabels[cert]}
-              className="cert-badge px-2 py-0.5 rounded-md text-[10px] font-mono cursor-default"
-            >
-              {cert}
-            </span>
-          ))}
+        <div className="mt-auto pt-7">
+          <p className="mb-3 text-[10px] font-semibold uppercase tracking-[0.16em] text-muted">
+            AWS certifications
+          </p>
+
+          <div className="flex flex-wrap gap-2">
+            {certifications.map((cert) => (
+              <span
+                key={cert}
+                title={certLabels[cert] ?? cert}
+                className="rounded-md border border-white/[0.09] bg-white/[0.04] px-2.5 py-1.5 font-mono text-[10px] font-medium tracking-wide text-secondary transition-colors group-hover:border-white/[0.16]"
+              >
+                {cert}
+              </span>
+            ))}
+          </div>
         </div>
       </div>
-    </div>
+    </article>
   );
 }

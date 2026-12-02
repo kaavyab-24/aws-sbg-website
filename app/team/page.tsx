@@ -1,336 +1,415 @@
+
 import AnimatedSection from "@/components/AnimatedSection";
 import TeamCard from "@/components/TeamCard";
+import teamDataJson from "@/data/team.json";
+import type {
+  TeamData,
+  TeamCommitteeMember,
+  TeamMember,
+} from "@/types/team";
 
-type TeamMember = {
-  name: string;
-  role: string;
-  bio: string;
-  certifications: string[];
-  initials: string;
-  rgb: string;
-  image?: string;
-};
+const teamData = teamDataJson as TeamData;
 
-const team = [
-  {
-    name: "Agam",
-    role: "Club President",
-    bio: "Final-year Computer Science student. AWS Solutions Architect Professional certified. Previously interned at Atlassian on their infrastructure team.",
-    certifications: ["SAP", "CCP"],
-    initials: "PM",
-    rgb: "107,63,212",
-    image: "/team-pics/Agam-Johal-Profile.jpeg",
-  },
-  {
-    name: "Kaavya",
-    role: "Vice President",
-    bio: "Software Engineering student specialising in distributed systems. AWS Developer Associate certified. Building developer tooling at a Melbourne startup.",
-    certifications: ["DVA", "CCP"],
-    initials: "KA",
-    rgb: "59,130,246,",
-    image: "/team-pics/Kavya.jpeg",
-  },
-  {
-    name: "Suri",
-    role: "Chief Tech Officer",
-    bio: "Specialises in ML infrastructure and data pipelines on AWS. AWS Machine Learning Specialty certified. Research assistant at the Melbourne ML Lab.",
-    certifications: ["MLS", "SAA", "CCP"],
-    initials: "AR",
-    rgb: "16,185,129,",
-    image: "/team-pics/Suri.jpeg",
-  },
-  {
-    name: "Bhavin",
-    role: "Treasurer",
-    bio: "Connects the club with companies actively hiring cloud engineers. Negotiates AWS credit allocations and organises workshop sponsorships.",
-    certifications: ["SAA", "SCS"],
-    initials: "RS",
-    rgb: "20,184,166,",
-    image: "/team-pics/Bhavin_Garg_photo.jpg",
-  },
-  {
-    name: "Shevy",
-    role: "Marketing Director",
-    bio: "Information Systems student who makes sure every event runs without a glitch. Coordinates workshops, speaker nights, and club socials across the year.",
-    certifications: ["CCP"],
-    initials: "LF",
-    rgb: "139,92,246,",
-    image: "/team-pics/Shevy.JPG",
-  },
-  {
-    name: "Hasith",
-    role: "Tech Director",
-    bio: "Masters student in IT. Focuses on multi-account AWS architectures and Well-Architected Framework reviews. Previously at a Big 4 consulting firm.",
-    certifications: ["SAA", "ANS", "SCS"],
-    initials: "NO",
-    rgb: "239,68,68,",
-    image: "/team-pics/Hasith.jpg",
-  },
-  {
-    name: "Soham",
-    role: "Tech Director",
-    bio: "Passionate about CI/CD pipelines, Infrastructure-as-Code, and AWS CDK. AWS DevOps Engineer Professional certified. Open-source contributor.",
-    certifications: ["DOP", "SAA", "DVA"],
-    initials: "SD",
-    rgb: "245,158,11,",
-    image: "/team-pics/Soham.jpeg",
-  },
-  {
-    name: "Gabriel",
-    role: "Events Director",
-    bio: "Builds connections across the Melbourne tech scene. Manages partnerships with other student societies, graduate programmes, and industry groups.",
-    certifications: ["CCP"],
-    initials: "SN",
-    rgb: "236,72,153,",
-  },
-] satisfies TeamMember[];
+// =====================================================
+// TEAM DATA RESOLUTION
+// =====================================================
 
-const subcomTeams = [
-  {
-    team: "Marketing",
-    description:
-      "Manage the club's brand, social media, and communications across all channels.",
-    members: [
-      {
-        name: "Keshya",
-        role: "Marketing Subcom",
-        bio: "Drives social media strategy and content creation, helping grow the club's presence and reach across campus.",
-        certifications: ["CCP"],
-        initials: "KE",
-        rgb: "236,72,153,",
-        image: "/team-pics/Keshya.PNG",
-      },
-      {
-        name: "Shevy",
-        role: "Marketing Subcom",
-        bio: "Shapes the club's visual identity and communications, keeping the brand consistent across every event and channel.",
-        certifications: ["CCP"],
-        initials: "SH",
-        rgb: "236,72,153,",
-        image: "/team-pics/Shevy.JPG",
-      },
-    ],
-  },
-  {
-    team: "Events",
-    description:
-      "Plan and deliver workshops, networking nights, hackathons, and social events.",
-    members: [
-      {
-        name: "Gabriel",
-        role: "Events Director",
-        bio: "Builds connections across the Melbourne tech scene and manages partnerships with student societies, graduate programmes, and industry groups.",
-        certifications: ["CCP"],
-        initials: "GA",
-        rgb: "245,158,11,",
-      },
-    ],
-  },
-  {
-    team: "Web Dev",
-    description:
-      "Design, build, and maintain the club's website and web platform.",
-    members: [
-      {
-        name: "Soham",
-        role: "Web Developer",
-        bio: "Full-stack developer focused on CI/CD, Infrastructure-as-Code, and the club's web platform.",
-        certifications: ["DOP", "SAA", "DVA"],
-        initials: "SD",
-        rgb: "245,158,11,",
-        image: "/team-pics/Soham.jpeg",
-      },
-      {
-        name: "Claire",
-        role: "Web Developer",
-        bio: "Full-stack developer building and refining the club's website and user experience.",
-        certifications: ["CCP"],
-        initials: "CW",
-        rgb: "245,158,11,",
-        image: "/team-pics/Claire.jpg",
-      },
-      {
-        name: "Raghav",
-        role: "Web Developer",
-        bio: "Full-stack developer working across the club's front-end and back-end web stack.",
-        certifications: ["CCP"],
-        initials: "RD",
-        rgb: "245,158,11,",
-        image: "/team-pics/Raghav_Dabra.jpeg",
-      },
-      {
-        name: "Abhijeet",
-        role: "Web Developer",
-        bio: "Builds features across the events and registration experience on the club's web platform.",
-        certifications: ["CCP"],
-        initials: "AB",
-        rgb: "245,158,11,",
-        image: "/team-pics/abhijeet_kumar_technical_officer.jpg",
-      },
-    ],
-  },
-  {
-    team: "Tech",
-    description:
-      "Build and maintain the club's technical infrastructure, tools, and workshop content.",
-    members: [
-      {
-        name: "Manu",
-        role: "Technical Officer",
-        bio: "Works on ML infrastructure and data pipelines on AWS, supporting the club's technical projects and workshop content.",
-        certifications: ["MLS", "SAA", "CCP"],
-        initials: "MA",
-        rgb: "59,130,246,",
-        image: "/team-pics/Manu.jpeg",
-      },
-      {
-        name: "Hasith",
-        role: "Technical Officer",
-        bio: "Focuses on multi-account AWS architectures and Well-Architected reviews, helping shape the club's technical standards.",
-        certifications: ["SAA", "ANS", "SCS"],
-        initials: "HA",
-        rgb: "59,130,246,",
-        image: "/team-pics/Hasith.jpg",
-      },
-      {
-        name: "Soham",
-        role: "Technical Officer",
-        bio: "Builds and maintains the club's tooling and infrastructure, with a focus on CI/CD, IaC, and AWS CDK.",
-        certifications: ["DOP", "SAA", "DVA"],
-        initials: "SD",
-        rgb: "59,130,246,",
-        image: "/team-pics/Soham.jpeg",
-      },
-      {
-        name: "Raghav",
-        role: "Technical Officer",
-        bio: "Full-stack developer supporting the club's technical infrastructure and workshop tooling.",
-        certifications: ["CCP"],
-        initials: "RD",
-        rgb: "59,130,246,",
-        image: "/team-pics/Raghav_Dabra.jpeg",
-      },
-      {
-        name: "Abhijeet",
-        role: "Technical Officer",
-        bio: "Contributes to the club's web platform and event tooling, building features across the events and registration experience.",
-        certifications: ["CCP"],
-        initials: "AB",
-        rgb: "59,130,246,",
-        image: "/team-pics/abhijeet_kumar_technical_officer.jpg",
-      },
-    ],
-  },
-] satisfies Array<{ team: string; description: string; members: TeamMember[] }>;
+// Create a lookup of all existing member profiles.
+const memberById = new Map(
+  teamData.members.map((member) => [member.id, member])
+);
+
+// Remove committee references whose profiles no longer exist.
+const activeExecutiveCommittee =
+  teamData.executiveCommittee.filter((reference) =>
+    memberById.has(reference.memberId)
+  );
+
+// Remove deleted profiles from every department.
+const activeSubcommittees = teamData.subcommittees.map((group) => ({
+  ...group,
+  members: group.members.filter((reference) =>
+    memberById.has(reference.memberId)
+  ),
+}));
+
+// Resolve a committee reference into its full member profile.
+function resolveMember(
+  reference: TeamCommitteeMember
+): TeamMember {
+  const member = memberById.get(reference.memberId);
+
+  if (!member) {
+    throw new Error(
+      `Unexpected missing member: "${reference.memberId}"`
+    );
+  }
+
+  return {
+    ...member,
+    ...reference.overrides,
+  };
+}
+
+// Featured leadership and remaining executives.
+const leadership = activeExecutiveCommittee.slice(0, 2);
+const remainingExecutives = activeExecutiveCommittee.slice(2);
+
+// Join section benefits.
+const joinBenefits = [
+  "Open to all UniMelb students",
+  "No prior experience required",
+  "Committee training provided",
+  "Direct industry exposure",
+];
 
 export default function TeamPage() {
   return (
-    <>
-      {/* Hero */}
-      <section className="hero-team-bg relative pt-40 pb-20 grid-bg overflow-hidden">
-        <div className="bottom-fade absolute bottom-0 left-0 right-0 h-32 pointer-events-none" />
-        <div className="max-w-7xl mx-auto px-6">
-          <AnimatedSection>
-            <p className="text-xs font-semibold uppercase tracking-widest mb-5 text-accent">
-              The team
-            </p>
-          </AnimatedSection>
-          <AnimatedSection delay={0.06}>
-            <h1 className="text-5xl md:text-6xl lg:text-7xl font-bold tracking-tighter leading-[1.02] max-w-3xl mb-6 text-primary">
-              The people
-              <br />
-              <span className="text-muted">behind the club.</span>
-            </h1>
-          </AnimatedSection>
-          <AnimatedSection delay={0.12}>
-            <p className="text-base leading-relaxed max-w-[52ch] text-secondary">
-              A committee of eight students dedicated to building
-              Melbourne&apos;s strongest AWS learning community from the ground
-              up.
-            </p>
-          </AnimatedSection>
-        </div>
-      </section>
+    <main className="overflow-hidden">
 
-      {/* Team grid — uses client TeamCard for per-card color hover */}
-      <section className="py-20 max-w-7xl mx-auto px-6">
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-5 items-stretch">
-          {team.map((member, i) => (
-            <AnimatedSection key={member.name} delay={i * 0.07}>
-              <TeamCard {...member} />
+      {/* =====================================================
+          HERO
+      ===================================================== */}
+      <section className="hero-team-bg grid-bg relative overflow-hidden pb-24 pt-40 md:pb-32 md:pt-48">
+        <div className="bottom-fade pointer-events-none absolute inset-x-0 bottom-0 h-40" />
+
+        <div className="relative mx-auto grid max-w-7xl grid-cols-1 items-center gap-16 px-6 lg:grid-cols-12">
+
+          {/* Editorial heading */}
+          <div className="relative z-10 lg:col-span-8">
+            <AnimatedSection>
+              <div className="mb-8 flex items-center gap-3">
+                <span className="h-px w-9 bg-accent" />
+                <p className="text-xs font-semibold uppercase tracking-[0.22em] text-accent">
+                  AWS Cloud Club / The people
+                </p>
+              </div>
             </AnimatedSection>
-          ))}
-        </div>
-      </section>
 
-      {/* Subcom Teams */}
-      {subcomTeams.map((group, gi) => (
-        <section
-          key={group.team}
-          className={`py-20 max-w-7xl mx-auto px-6 ${gi !== 0 ? "border-t-default" : ""}`}
-        >
-          <AnimatedSection>
-            <div className="mb-14">
-              <p className="text-xs font-semibold uppercase tracking-widest mb-4 text-accent">
-                Subcommittee
-              </p>
-              <h2 className="text-4xl font-bold tracking-tighter mb-3 text-primary">
-                {group.team} Team
-              </h2>
-              <p className="text-base leading-relaxed max-w-[52ch] text-secondary">
-                {group.description}
-              </p>
-            </div>
-          </AnimatedSection>
-          <div className="grid grid-cols-1 md:grid-cols-2 gap-5">
-            {group.members.map((member, i) => (
-              <AnimatedSection key={group.team + i} delay={i * 0.07}>
-                <TeamCard {...member} />
-              </AnimatedSection>
-            ))}
+            <AnimatedSection delay={0.08}>
+              <h1 className="max-w-5xl text-6xl font-bold leading-[0.98] tracking-[-0.065em] text-primary sm:text-7xl md:text-8xl">
+                People make
+                <br />
+                <span className="text-muted">possibilities.</span>
+              </h1>
+            </AnimatedSection>
+
+            <AnimatedSection delay={0.16}>
+              <div className="mt-9 flex flex-col gap-6 sm:flex-row sm:items-center">
+                <p className="max-w-lg text-base leading-[1.85] text-secondary md:text-lg">
+                  Meet the students behind Melbourne&apos;s AWS learning
+                  community. Different skills, shared curiosity, and one
+                  ambition to build something meaningful.
+                </p>
+
+                <a
+                  href="#executive"
+                  className="inline-flex w-fit shrink-0 items-center gap-3 rounded-full border border-white/[0.14] px-5 py-3 text-xs font-semibold text-primary transition-all hover:border-accent hover:bg-white/[0.04]"
+                >
+                  Meet the team
+                  <span aria-hidden="true">↓</span>
+                </a>
+              </div>
+            </AnimatedSection>
           </div>
-        </section>
-      ))}
 
-      {/* Join the team */}
-      <section className="py-24 border-t-default bg-overlay-30">
-        <div className="max-w-7xl mx-auto px-6">
-          <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
-            <AnimatedSection direction="left" className="lg:col-span-7">
-              <p className="text-xs font-semibold uppercase tracking-widest mb-4 text-accent">
-                Committee applications
-              </p>
-              <h2 className="text-3xl md:text-4xl font-bold tracking-tighter leading-tight mb-4 text-primary">
-                Want to help lead the club?
-              </h2>
-              <p className="text-base leading-relaxed max-w-[50ch] text-secondary">
-                Committee applications open at the start of each semester. We
-                look for initiative, a genuine interest in cloud technology, and
-                the drive to build something meaningful for the community.
-              </p>
-            </AnimatedSection>
-            <AnimatedSection
-              direction="right"
-              delay={0.1}
-              className="lg:col-span-5"
-            >
-              <div className="space-y-3">
-                {[
-                  "Open to all UniMelb students",
-                  "No prior experience required",
-                  "Committee training provided",
-                  "Direct industry exposure",
-                ].map((point) => (
-                  <div key={point} className="flex items-center gap-3">
-                    <div className="bg-accent w-1.5 h-1.5 rounded-full shrink-0" />
-                    <span className="text-sm text-secondary">{point}</span>
+          {/* Statistics composition */}
+          <div className="relative lg:col-span-4">
+            <AnimatedSection direction="right" delay={0.2}>
+              <div className="relative mx-auto max-w-sm lg:ml-auto">
+
+                <div className="absolute -right-8 -top-8 h-48 w-48 rounded-full border border-purple-400/[0.12]" />
+                <div className="absolute -bottom-8 -left-8 h-40 w-40 rounded-full border border-purple-400/[0.10]" />
+
+                <div className="relative overflow-hidden rounded-3xl border border-white/[0.12] bg-[#171027]/75 p-7 shadow-[0_25px_80px_rgba(0,0,0,0.25)] backdrop-blur-xl md:p-9">
+                  <p className="text-[10px] font-semibold uppercase tracking-[0.2em] text-accent">
+                    One community
+                  </p>
+
+                  <div className="my-8">
+                    <p className="text-7xl font-bold tracking-[-0.07em] text-primary">
+                      {teamData.members.length}
+                    </p>
+                    <p className="mt-2 text-sm text-secondary">
+                      People bringing the club to life
+                    </p>
                   </div>
-                ))}
+
+                  <div className="h-px bg-white/[0.1]" />
+
+                  <div className="grid grid-cols-2 gap-6 pt-6">
+                    <div>
+                      <p className="text-3xl font-semibold text-primary">
+                        {activeExecutiveCommittee.length}
+                      </p>
+                      <p className="mt-1 text-[10px] uppercase tracking-[0.14em] text-muted">
+                        Executives
+                      </p>
+                    </div>
+
+                    <div>
+                      <p className="text-3xl font-semibold text-primary">
+                        {activeSubcommittees.length}
+                      </p>
+                      <p className="mt-1 text-[10px] uppercase tracking-[0.14em] text-muted">
+                        Departments
+                      </p>
+                    </div>
+                  </div>
+
+                  <div className="mt-8 flex items-center gap-2">
+                    <span className="h-1.5 w-1.5 rounded-full bg-accent" />
+                    <span className="text-[10px] uppercase tracking-[0.15em] text-muted">
+                      University of Melbourne
+                    </span>
+                  </div>
+                </div>
               </div>
             </AnimatedSection>
           </div>
         </div>
       </section>
-    </>
+
+
+      {/* =====================================================
+          EXECUTIVE COMMITTEE
+      ===================================================== */}
+      <section
+        id="executive"
+        className="relative mx-auto max-w-7xl scroll-mt-24 px-6 py-24 md:py-32"
+      >
+        <AnimatedSection>
+          <div className="mb-12 flex flex-col justify-between gap-6 md:flex-row md:items-end">
+            <div>
+              <p className="mb-5 text-xs font-semibold uppercase tracking-[0.2em] text-accent">
+                01 / The leadership
+              </p>
+
+              <h2 className="text-4xl font-bold tracking-[-0.055em] text-primary md:text-6xl">
+                Executive committee
+              </h2>
+            </div>
+
+            <p className="max-w-md text-sm leading-[1.85] text-secondary md:text-base">
+              The people shaping the club&apos;s direction, leading its
+              initiatives and creating opportunities for the community.
+            </p>
+          </div>
+        </AnimatedSection>
+
+        {/* Featured President and Vice President */}
+        <div className="grid grid-cols-1 gap-6 lg:grid-cols-2">
+          {leadership.map((reference, index) => {
+            const member = resolveMember(reference);
+
+            return (
+              <AnimatedSection
+                key={member.id}
+                delay={index * 0.1}
+              >
+                <TeamCard
+                  name={member.name}
+                  role={member.role}
+                  bio={member.bio}
+                  certifications={member.certifications}
+                  initials={member.initials}
+                  rgb={member.rgb}
+                  image={member.image}
+                  variant="featured"
+                />
+              </AnimatedSection>
+            );
+          })}
+        </div>
+
+        {/* Remaining executives */}
+        {remainingExecutives.length > 0 && (
+          <div className="mt-20">
+            <AnimatedSection>
+              <div className="mb-9 flex items-center gap-5">
+                <p className="text-xs font-semibold uppercase tracking-[0.17em] text-muted">
+                  The wider committee
+                </p>
+                <div className="h-px flex-1 bg-white/[0.09]" />
+                <p className="font-mono text-xs text-muted">
+                  {String(remainingExecutives.length).padStart(2, "0")} MEMBERS
+                </p>
+              </div>
+            </AnimatedSection>
+
+            <div className="grid grid-cols-1 gap-5 sm:grid-cols-2 xl:grid-cols-3">
+              {remainingExecutives.map((reference, index) => {
+                const member = resolveMember(reference);
+
+                return (
+                  <AnimatedSection
+                    key={member.id}
+                    delay={Math.min(index * 0.06, 0.3)}
+                  >
+                    <TeamCard
+                      name={member.name}
+                      role={member.role}
+                      bio={member.bio}
+                      certifications={member.certifications}
+                      initials={member.initials}
+                      rgb={member.rgb}
+                      image={member.image}
+                      variant="standard"
+                    />
+                  </AnimatedSection>
+                );
+              })}
+            </div>
+          </div>
+        )}
+      </section>
+
+
+      {/* =====================================================
+          SUBCOMMITTEES
+      ===================================================== */}
+      <section className="border-t border-white/[0.08]">
+        <div className="mx-auto max-w-7xl px-6 py-24 md:py-32">
+
+          <AnimatedSection>
+            <div className="mb-20 max-w-3xl">
+              <p className="mb-5 text-xs font-semibold uppercase tracking-[0.2em] text-accent">
+                02 / The people behind the work
+              </p>
+
+              <h2 className="text-4xl font-bold leading-[1.05] tracking-[-0.055em] text-primary md:text-6xl">
+                Different teams.
+                <br />
+                <span className="text-muted">One shared direction.</span>
+              </h2>
+
+              <p className="mt-7 max-w-xl text-base leading-[1.85] text-secondary">
+                Every event, project and initiative takes a team. Meet the
+                people working across the different parts of our club.
+              </p>
+            </div>
+          </AnimatedSection>
+
+          <div className="space-y-24">
+            {activeSubcommittees.map((group, groupIndex) => (
+              <section
+                key={group.id}
+                className="relative"
+              >
+                <AnimatedSection>
+                  <div className="mb-10 grid grid-cols-1 gap-5 border-b border-white/[0.09] pb-7 md:grid-cols-12 md:items-end">
+                    <div className="md:col-span-7">
+                      <p className="mb-3 font-mono text-xs text-accent">
+                        DEPARTMENT / {String(groupIndex + 1).padStart(2, "0")}
+                      </p>
+
+                      <h3 className="text-4xl font-bold tracking-[-0.05em] text-primary md:text-5xl">
+                        {group.team}
+                      </h3>
+                    </div>
+
+                    <div className="flex items-end justify-between gap-5 md:col-span-5">
+                      <p className="max-w-sm text-sm leading-[1.8] text-secondary">
+                        {group.description}
+                      </p>
+
+                      <span className="shrink-0 font-mono text-xs text-muted">
+                        {String(group.members.length).padStart(2, "0")}
+                      </span>
+                    </div>
+                  </div>
+                </AnimatedSection>
+
+                <div className="grid grid-cols-1 gap-5 sm:grid-cols-2 xl:grid-cols-3">
+                  {group.members.map((reference, index) => {
+                    const member = resolveMember(reference);
+
+                    return (
+                      <AnimatedSection
+                        key={`${group.id}-${member.id}`}
+                        delay={Math.min(index * 0.06, 0.3)}
+                      >
+                        <TeamCard
+                          name={member.name}
+                          role={member.role}
+                          bio={member.bio}
+                          certifications={member.certifications}
+                          initials={member.initials}
+                          rgb={member.rgb}
+                          image={member.image}
+                          variant="standard"
+                        />
+                      </AnimatedSection>
+                    );
+                  })}
+                </div>
+              </section>
+            ))}
+          </div>
+        </div>
+      </section>
+
+
+      {/* =====================================================
+          JOIN THE TEAM
+      ===================================================== */}
+      <section className="relative overflow-hidden border-t border-white/[0.08] py-24 md:py-32">
+        <div className="pointer-events-none absolute inset-0 bg-[radial-gradient(ellipse_at_85%_50%,rgba(124,58,237,0.16),transparent_55%)]" />
+
+        <div className="relative mx-auto max-w-7xl px-6">
+          <AnimatedSection>
+            <div className="relative overflow-hidden rounded-[2rem] border border-white/[0.12] bg-[#171027] px-7 py-12 md:px-14 md:py-16 lg:px-20">
+
+              <div className="pointer-events-none absolute -right-24 -top-32 h-96 w-96 rounded-full border border-purple-300/[0.08]" />
+              <div className="pointer-events-none absolute -right-12 -top-20 h-72 w-72 rounded-full border border-purple-300/[0.08]" />
+
+              <div className="relative grid grid-cols-1 gap-12 lg:grid-cols-12 lg:items-end">
+                <div className="lg:col-span-7">
+                  <p className="mb-6 text-xs font-semibold uppercase tracking-[0.2em] text-accent">
+                    Your next chapter starts here
+                  </p>
+
+                  <h2 className="max-w-2xl text-5xl font-bold leading-[1.03] tracking-[-0.06em] text-primary md:text-7xl">
+                    Make an impact.
+                    <br />
+                    <span className="text-muted">Build with us.</span>
+                  </h2>
+
+                  <p className="mt-7 max-w-lg text-base leading-[1.85] text-secondary">
+                    Committee applications open at the start of each semester.
+                    Bring your ideas, develop your skills and help shape the
+                    future of the club.
+                  </p>
+                </div>
+
+                <div className="lg:col-span-5">
+                  <p className="mb-6 text-xs font-semibold uppercase tracking-[0.16em] text-muted">
+                    What you can expect
+                  </p>
+
+                  <div className="space-y-5">
+                    {joinBenefits.map((point, index) => (
+                      <div
+                        key={point}
+                        className="flex items-center gap-4 border-b border-white/[0.08] pb-4"
+                      >
+                        <span className="font-mono text-xs text-accent">
+                          0{index + 1}
+                        </span>
+
+                        <span className="text-sm text-secondary">
+                          {point}
+                        </span>
+                      </div>
+                    ))}
+                  </div>
+                </div>
+              </div>
+
+            </div>
+          </AnimatedSection>
+        </div>
+      </section>
+    </main>
   );
 }
