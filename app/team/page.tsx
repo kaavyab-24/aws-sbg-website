@@ -31,13 +31,13 @@ const team = [
     image: "/team-pics/Kavya.jpeg",
   },
   {
-    name: "Manu",
+    name: "Suri",
     role: "Chief Tech Officer",
     bio: "Specialises in ML infrastructure and data pipelines on AWS. AWS Machine Learning Specialty certified. Research assistant at the Melbourne ML Lab.",
     certifications: ["MLS", "SAA", "CCP"],
     initials: "AR",
     rgb: "16,185,129,",
-    image: "/team-pics/Manu.jpeg",
+    image: "/team-pics/Suri.jpeg",
   },
   {
     name: "Bhavin",

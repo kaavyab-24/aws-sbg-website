@@ -8,106 +8,250 @@ import { motion, AnimatePresence } from 'framer-motion'
 import { List, X } from '@phosphor-icons/react'
 
 const navLinks = [
-  { href: '/team',   label: 'Team'   },
+  { href: '/team', label: 'Team' },
   { href: '/events', label: 'Events' },
 ]
 
 export default function Navbar() {
-  const [scrolled,    setScrolled]    = useState(false)
-  const [mobileOpen,  setMobileOpen]  = useState(false)
+  const [scrolled, setScrolled] = useState(false)
+  const [expanded, setExpanded] = useState(false)
+  const [mobileOpen, setMobileOpen] = useState(false)
   const pathname = usePathname()
 
   useEffect(() => {
-    const handler = () => setScrolled(window.scrollY > 20)
+    const handler = () => {
+      const isScrolled = window.scrollY > 80
+      setScrolled(isScrolled)
+
+      if (!isScrolled) {
+        setExpanded(false)
+        setMobileOpen(false)
+      }
+    }
+
     window.addEventListener('scroll', handler, { passive: true })
+    handler()
+
     return () => window.removeEventListener('scroll', handler)
   }, [])
 
+  useEffect(() => {
+    setMobileOpen(false)
+  }, [pathname])
+
+  const isCompact = scrolled && !expanded
+
   return (
-    <header
-      className={`fixed top-0 left-0 right-0 z-50 transition-all duration-500 ${scrolled ? 'nav-header-scrolled' : ''}`}
-    >
-      <div className="max-w-7xl mx-auto px-6 h-16 flex items-center justify-between">
-
-        {/* Logo */}
-        <Link href="/" className="flex items-center gap-2.5 group shrink-0">
-          <div
-            className="chip w-9 h-9 rounded-lg overflow-hidden flex items-center justify-center transition-all duration-200"
-          >
-            {/* eslint-disable-next-line @next/next/no-img-element */}
-            <img
-              src="/club-logo.gif"
-              alt="AWS Cloud Club logo"
-              width={36}
-              height={36}
-              className="object-cover block"
-            />
-          </div>
-          <span className="font-semibold text-sm tracking-tight text-primary">
-            AWS Cloud Club
-            <span className="font-normal ml-1.5 hidden sm:inline text-xs text-muted">
-              UniMelb
-            </span>
-          </span>
-        </Link>
-
-        {/* Desktop Nav — centred absolutely */}
-        <nav className="hidden md:flex items-center gap-1 absolute left-1/2 -translate-x-1/2">
-          {navLinks.map((link) => (
-            <Link
-              key={link.href}
-              href={link.href}
-              className={`px-4 py-2 rounded-lg text-sm font-medium nav-link ${pathname === link.href ? 'nav-link-active' : ''}`}
+    <header className="fixed top-4 inset-x-0 z-50 px-4 flex justify-center">
+      <motion.div
+        initial={false}
+        animate={{
+          width: isCompact
+            ? 160
+            : 'min(1100px, calc(100vw - 32px))',
+          height: isCompact ? 40 : 68,
+        }}
+        transition={{
+          type: 'spring',
+          stiffness: 260,
+          damping: 28,
+          mass: 0.8,
+        }}
+        onMouseEnter={() => {
+          if (scrolled && window.matchMedia('(hover: hover)').matches) {
+            setExpanded(true)
+          }
+        }}
+        onMouseLeave={() => setExpanded(false)}
+        className={`
+          relative overflow-hidden rounded-full
+          border backdrop-blur-[28px] backdrop-saturate-150
+          ring-1 ring-black/10
+          transition-colors duration-300
+          ${
+            isCompact
+              ? 'bg-[#171027]/25 border-white/[0.08] shadow-[0_3px_18px_rgba(0,0,0,0.12)]'
+              : scrolled
+                ? 'bg-[#100b20]/60 border-white/[0.16] shadow-[0_10px_40px_rgba(0,0,0,0.28),inset_0_1px_0_rgba(255,255,255,0.12)]'
+                : 'bg-[#171027]/40 border-white/[0.16] shadow-[0_8px_35px_rgba(0,0,0,0.12),inset_0_1px_0_rgba(255,255,255,0.12)]'
+          }
+        `}
+      >
+        {/* Full Navbar */}
+        <AnimatePresence mode="wait">
+          {!isCompact && (
+            <motion.div
+              key="expanded"
+              initial={scrolled ? { opacity: 0, scale: 0.96 } : false}
+              animate={{ opacity: 1, scale: 1 }}
+              exit={{ opacity: 0, scale: 0.96 }}
+              transition={{ duration: 0.18 }}
+              className="absolute inset-0 grid grid-cols-[1fr_auto_1fr] items-center px-4 sm:px-6"
             >
-              {link.label}
-            </Link>
-          ))}
-        </nav>
+              {/* Logo */}
+              <Link
+                href="/"
+                className="flex items-center gap-2.5 group min-w-0"
+              >
+                <div className="w-10 h-10 rounded-full overflow-hidden shrink-0 bg-white/10 ring-1 ring-white/10 transition-transform duration-300 group-hover:scale-105">
+                  {/* eslint-disable-next-line @next/next/no-img-element */}
+                  <img
+                    src="/club-logo.gif"
+                    alt="AWS Cloud Club logo"
+                    width={40}
+                    height={40}
+                    className="w-full h-full object-cover"
+                  />
+                </div>
 
-        {/* CTA */}
-        <div className="hidden md:flex items-center">
-          <Link
-            href={UMSU_JOIN_URL} target="_blank" rel="noopener noreferrer"
-            className="nav-cta px-4 py-2 rounded-lg text-sm font-semibold transition-all duration-200 active:scale-[0.98]"
-          >
-            Join the Club
-          </Link>
-        </div>
+                <span className="font-semibold text-sm sm:text-[15px] tracking-tight text-primary whitespace-nowrap">
+                  AWS Student Builder Group
+                  <span className="font-normal ml-1.5 hidden sm:inline text-xs text-muted">
+                    UniMelb
+                  </span>
+                </span>
+              </Link>
 
-        {/* Mobile toggle */}
-        <button
-          className="md:hidden transition-colors duration-200 text-secondary hover-text-primary"
-          onClick={() => setMobileOpen(!mobileOpen)}
-          aria-label="Toggle menu"
-        >
-          {mobileOpen ? <X size={22} /> : <List size={22} />}
-        </button>
-      </div>
+              {/* Desktop Navigation */}
+              <nav className="hidden md:flex items-center gap-1 p-1 rounded-full bg-white/[0.025] border border-white/[0.08]">
+                {navLinks.map((link) => {
+                  const active = pathname === link.href
 
-      {/* Mobile drawer */}
+                  return (
+                    <Link
+                      key={link.href}
+                      href={link.href}
+                      className={`
+                        px-5 py-2.5 rounded-full text-sm font-medium
+                        transition-all duration-300
+                        ${
+                          active
+                            ? 'bg-white/[0.12] text-primary shadow-sm'
+                            : 'text-secondary hover:text-primary hover:bg-white/[0.07]'
+                        }
+                      `}
+                    >
+                      {link.label}
+                    </Link>
+                  )
+                })}
+              </nav>
+
+              {/* Desktop CTA */}
+              <div className="hidden md:flex justify-self-end">
+                <Link
+                  href={UMSU_JOIN_URL}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="
+                    px-5 py-2.5 rounded-full text-sm font-semibold
+                    text-white
+                    bg-gradient-to-r from-[#7045D5] to-[#9665F5]
+                    border border-white/15
+                    shadow-[0_4px_18px_rgba(126,87,230,0.25)]
+                    hover:shadow-[0_5px_25px_rgba(126,87,230,0.45)]
+                    hover:brightness-110
+                    active:scale-[0.97]
+                    transition-all duration-300
+                  "
+                >
+                  Join the Club
+                </Link>
+              </div>
+
+              {/* Mobile Toggle */}
+              <button
+                className="md:hidden justify-self-end w-10 h-10 flex items-center justify-center rounded-full text-primary bg-white/[0.07] border border-white/[0.08]"
+                onClick={() => setMobileOpen(!mobileOpen)}
+                aria-label="Toggle menu"
+                aria-expanded={mobileOpen}
+                aria-controls="mobile-navigation"
+              >
+                {mobileOpen ? <X size={21} /> : <List size={21} />}
+              </button>
+            </motion.div>
+          )}
+        </AnimatePresence>
+
+        {/* Compact Pill */}
+        <AnimatePresence>
+          {isCompact && (
+            <motion.button
+              key="compact"
+              initial={{ opacity: 0, scale: 0.85 }}
+              animate={{ opacity: 1, scale: 1 }}
+              exit={{ opacity: 0, scale: 0.85 }}
+              transition={{ duration: 0.18 }}
+              onClick={() => setExpanded(true)}
+              className="absolute inset-0 w-full flex items-center justify-center gap-2 text-primary"
+              aria-label="Expand navigation"
+            >
+              <div className="w-7 h-7 rounded-full overflow-hidden bg-white/10">
+                {/* eslint-disable-next-line @next/next/no-img-element */}
+                <img
+                  src="/club-logo.gif"
+                  alt=""
+                  width={28}
+                  height={28}
+                  className="w-full h-full object-cover"
+                />
+              </div>
+
+              <span className="text-xs font-medium tracking-tight whitespace-nowrap">
+                AWS Cloud Club
+              </span>
+            </motion.button>
+          )}
+        </AnimatePresence>
+      </motion.div>
+
+      {/* Mobile Drawer */}
       <AnimatePresence>
         {mobileOpen && (
           <motion.div
+            id="mobile-navigation"
             initial={{ opacity: 0, y: -8 }}
             animate={{ opacity: 1, y: 0 }}
             exit={{ opacity: 0, y: -8 }}
-            transition={{ duration: 0.2, ease: [0.16, 1, 0.3, 1] }}
-            className="nav-drawer md:hidden px-6 py-4 flex flex-col gap-1"
+            transition={{ duration: 0.2 }}
+            className="
+              md:hidden absolute top-[76px] inset-x-4
+              p-3 rounded-[26px]
+              bg-[#171027]/90 backdrop-blur-2xl
+              border border-white/[0.12]
+              shadow-[0_15px_45px_rgba(0,0,0,0.4)]
+              flex flex-col gap-1
+            "
           >
             {navLinks.map((link) => (
               <Link
                 key={link.href}
                 href={link.href}
                 onClick={() => setMobileOpen(false)}
-                className={`px-4 py-3 rounded-lg text-sm font-medium transition-all duration-200 nav-link ${pathname === link.href ? 'nav-link-active' : ''}`}
+                className={`
+                  px-5 py-3.5 rounded-2xl text-sm font-medium
+                  transition-all
+                  ${
+                    pathname === link.href
+                      ? 'bg-white/[0.12] text-primary'
+                      : 'text-secondary hover:bg-white/[0.07] hover:text-primary'
+                  }
+                `}
               >
                 {link.label}
               </Link>
             ))}
+
             <Link
-              href={UMSU_JOIN_URL} target="_blank" rel="noopener noreferrer"
+              href={UMSU_JOIN_URL}
+              target="_blank"
+              rel="noopener noreferrer"
               onClick={() => setMobileOpen(false)}
-              className="nav-cta px-4 py-3 rounded-lg text-sm font-semibold text-center mt-2"
+              className="
+                mt-2 px-5 py-3.5 rounded-2xl
+                text-sm font-semibold text-white text-center
+                bg-gradient-to-r from-[#7045D5] to-[#9665F5]
+              "
             >
               Join the Club
             </Link>
