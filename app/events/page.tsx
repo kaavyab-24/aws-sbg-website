@@ -116,7 +116,7 @@ export default function EventsPage() {
              * but slightly larger because the events hero has more vertical space.
              */}
             {/* <div className="hidden lg:flex shrink-0 items-center justify-center self-center">
-              <EventCloudMascot size={320} />
+              <EventCloudMascot size={320} /> 
             </div> */}
 
           </div>
