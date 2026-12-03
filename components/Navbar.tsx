@@ -10,6 +10,7 @@ import { List, X } from '@phosphor-icons/react'
 const navLinks = [
   { href: '/team', label: 'Team' },
   { href: '/events', label: 'Events' },
+  {href: '/connect',label:'Connect'}
 ]
 
 export default function Navbar() {

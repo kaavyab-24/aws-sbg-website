@@ -17,7 +17,7 @@ const geistMono = Geist_Mono({
 });
 
 export const metadata: Metadata = {
-  title: "AWS Cloud Club — University of Melbourne",
+  title: "AWS Student Builder Group — University of Melbourne",
   description:
     "The official AWS Cloud Club at the University of Melbourne. Building the next generation of cloud engineers, architects, and innovators.",
   keywords: [

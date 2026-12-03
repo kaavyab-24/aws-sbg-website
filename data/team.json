@@ -24,8 +24,8 @@
       "id": "suri",
       "name": "Suri",
       "role": "Chief Technical Officer",
-      "bio": "TBD",
-      "certifications": ["TBD"],
+      "bio": "Software Engineering student specialising in distributed systems. AWS Developer Associate certified. Building developer tooling at a Melbourne startup.",
+      "certifications": ["CCP"],
       "initials": "SS",
       "rgb": "16,185,129",
       "image": "/team-pics/Suri.jpeg"
@@ -38,7 +38,7 @@
       "certifications": ["TBD"],
       "initials": "SS",
       "rgb": "16,185,129",
-      "image": "/team-pics/Suri.jpeg"
+      "image": "/team-pics/Placeholder.PNG"
     },
     {
       "id": "bhairavi",
@@ -48,24 +48,24 @@
       "certifications": ["TBD"],
       "initials": "B",
       "rgb": "16,185,129",
-      "image": "/team-pics/Suri.jpeg"
+      "image": "/team-pics/Placeholder.PNG"
     },
     {
       "id": "krithika",
       "name": "Krithika",
       "role": "Events Director",
-      "bio": "TBD",
-      "certifications": ["TBD"],
+      "bio": "hellooo",
+      "certifications": ["CCP"],
       "initials": "KG",
       "rgb": "16,185,129",
-      "image": "/team-pics/Suri.jpeg"
+      "image": "/team-pics/Placeholder.PNG"
     },
     {
       "id": "daniel",
       "name": "Daniel",
       "role": "Developer",
       "bio": "TBD",
-      "certifications": ["TBD"],
+      "certifications": ["CCP"],
       "initials": "SS",
       "rgb": "120, 189, 242",
       "image": "/team-pics/Daniel.PNG"
