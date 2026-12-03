@@ -1,6 +1,7 @@
 
 "use client";
 
+import { toColor, tint } from "@/lib/colors";
 import { useMemo, useState } from "react";
 import type { TeamData } from "@/types/team";
 
@@ -101,7 +102,7 @@ export default function TeamDirectory({ data }: TeamDirectoryProps) {
                 aria-pressed={selected}
                 className={`rounded-full border px-4 py-2.5 text-xs font-medium transition-all duration-200 ${
                   selected
-                    ? "border-accent bg-accent text-white shadow-[0_0_24px_rgba(124,58,237,0.2)]"
+                    ? "border-accent bg-accent text-[color:var(--color-on-accent)] shadow-[0_0_24px_color-mix(in_srgb,var(--color-accent-primary)_20%,transparent)]"
                     : "border-white/[0.12] bg-white/[0.02] text-secondary hover:border-white/[0.3] hover:text-primary"
                 }`}
               >
@@ -133,10 +134,10 @@ export default function TeamDirectory({ data }: TeamDirectoryProps) {
               return (
                 <article
                   key={member.id}
-                  className={`group relative min-w-0 overflow-hidden rounded-2xl border border-white/[0.09] bg-[#121019] transition-all duration-300 hover:-translate-y-1 hover:border-purple-400/40 hover:shadow-[0_18px_45px_rgba(0,0,0,0.25)] ${orphanClasses}`}
+                  className={`group relative min-w-0 overflow-hidden rounded-2xl border border-white/[0.09] bg-[color:var(--color-bg-secondary)] transition-all duration-300 hover:-translate-y-1 hover:border-[color:color-mix(in_srgb,var(--color-accent-secondary)_40%,transparent)] hover:shadow-[0_18px_45px_rgba(0,0,0,0.25)] ${orphanClasses}`}
                 >
                   {/* Portrait */}
-                  <div className="relative aspect-[4/4.5] overflow-hidden bg-[#201a30]">
+                  <div className="relative aspect-[4/4.5] overflow-hidden bg-[color:var(--color-surface)]">
                     {member.image ? (
                       <img
                         src={member.image}
@@ -148,13 +149,13 @@ export default function TeamDirectory({ data }: TeamDirectoryProps) {
                       <div
                         className="flex h-full w-full items-center justify-center"
                         style={{
-                          background: `radial-gradient(circle at 50% 35%, rgba(${member.displayRgb},0.3), transparent 65%), #201a30`,
+                          background: `radial-gradient(circle at 50% 35%, ${tint(member.displayRgb, 0.3)}, transparent 65%), var(--color-surface)`,
                         }}
                       >
                         <span
                           className="text-5xl font-bold tracking-tight"
                           style={{
-                            color: `rgba(${member.displayRgb},1)`,
+                            color: toColor(member.displayRgb),
                           }}
                         >
                           {member.displayInitials}

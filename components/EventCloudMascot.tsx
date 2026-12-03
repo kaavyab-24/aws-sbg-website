@@ -4,17 +4,43 @@ import { useEffect, useRef, useCallback, useState } from "react";
 import * as THREE from "three";
 import { GLTFLoader } from "three/addons/loaders/GLTFLoader.js";
 
-// ─── Brand palette — purple/violet/indigo family only ────────────────────────
-const BOUNDARY_STOPS: [number, number, number][] = [
-  [0.420, 0.247, 0.831], // #6B3FD4  accent-primary
-  [0.545, 0.361, 0.965], // #8B5CF6  accent-secondary
-  [0.545, 0.361, 0.965], // hold briefly
-  [0.239, 0.122, 0.639], // #3D1FA3  gradient-start
-  [0.380, 0.200, 0.780], // mid violet
-  [0.102, 0.039, 0.369], // #1A0A5E  gradient-end
-  [0.239, 0.122, 0.639], // back through gradient-start
-  [0.420, 0.247, 0.831], // loop close
-];
+// ─── Brand palette — read from the CSS tokens in app/globals.css ─────────────
+// Nothing is hardcoded here: change the colours in globals.css and the mascot
+// follows. (Fallbacks are only used if a token is missing.)
+type Stop = [number, number, number];
+
+function readToken(name: string, fallback: string): string {
+  if (typeof document === "undefined") return fallback;
+  return getComputedStyle(document.documentElement).getPropertyValue(name).trim() || fallback;
+}
+
+// "#RRGGBB" -> [r, g, b] in 0–1 (raw sRGB values, same maths as before)
+function readStop(name: string, fallbackHex: string): Stop {
+  let h = readToken(name, fallbackHex).replace("#", "");
+  if (!/^[0-9a-f]{3}$|^[0-9a-f]{6}$/i.test(h)) h = fallbackHex.replace("#", "");
+  if (h.length === 3) h = h.split("").map((c) => c + c).join("");
+  const n = parseInt(h, 16);
+  return [((n >> 16) & 255) / 255, ((n >> 8) & 255) / 255, (n & 255) / 255];
+}
+
+function buildBoundaryStops(): Stop[] {
+  const primary   = readStop("--color-accent-primary",   "#FF9900");
+  const secondary = readStop("--color-accent-secondary", "#FFB84D");
+  const start     = readStop("--color-gradient-start",   "#1F3350");
+  const end       = readStop("--color-gradient-end",     "#0F1B2A");
+  // "mid" tone: 75% of the way from gradient-start towards accent-primary
+  const mid: Stop = [0, 1, 2].map((i) => start[i] + (primary[i] - start[i]) * 0.75) as Stop;
+  return [
+    primary,
+    secondary,
+    secondary, // hold briefly
+    start,
+    mid,
+    end,
+    start,     // back through gradient-start
+    primary,   // loop close
+  ];
+}
 
 const CYCLE_DURATION = 9;
 const BLINK_CLIPS = ["Cloud_LeftEyeAction.001", "Cloud_RightEyeAction"];
@@ -32,12 +58,12 @@ function lerpColour(
   );
 }
 
-function samplePalette(t: number): THREE.Color {
-  const scaled = t * (BOUNDARY_STOPS.length - 1);
+function samplePalette(stops: Stop[], t: number): THREE.Color {
+  const scaled = t * (stops.length - 1);
   const idx    = Math.floor(scaled);
   const frac   = scaled - idx;
-  const a      = BOUNDARY_STOPS[Math.min(idx,     BOUNDARY_STOPS.length - 1)];
-  const b      = BOUNDARY_STOPS[Math.min(idx + 1, BOUNDARY_STOPS.length - 1)];
+  const a      = stops[Math.min(idx,     stops.length - 1)];
+  const b      = stops[Math.min(idx + 1, stops.length - 1)];
   return lerpColour(a, b, frac);
 }
 
@@ -94,6 +120,9 @@ export default function EventCloudMascot({
     container.appendChild(renderer.domElement);
 
     // ── Lighting ─────────────────────────────────────────────────────────────
+    // Palette for the colour-cycling rim light (read from CSS tokens)
+    const boundaryStops = buildBoundaryStops();
+
     // Front lights: white-only → preserves white centre
     const ambient = new THREE.AmbientLight(0xffffff, 0.8);
     const key     = new THREE.DirectionalLight(0xffffff, 2.0);
@@ -101,23 +130,23 @@ export default function EventCloudMascot({
 
     // Rim lights: placed behind & around the model, SHORT distance, HIGH intensity
     // Short distance = colour stays glued to the silhouette edge
-    // High intensity = clearly visible purple/violet glow
+    // High intensity = clearly visible accent-coloured glow
     //
     // ── TUNING GUIDE (edit these numbers to taste) ──────────────────────────
     //   intensity 16  → strong, clearly visible boundary colour
     //   intensity 8   → subtle
     //   distance  300 → tight band at edge
     //   distance  500 → wider coloured zone, bleeds more toward centre
-    const rimL   = new THREE.PointLight(0x6B3FD4, 16, 300);
+    const rimL   = new THREE.PointLight(readToken("--color-accent-primary", "#FF9900"), 16, 300);
     rimL.position.set(-220, 80, -160);
 
-    const rimR   = new THREE.PointLight(0x8B5CF6, 16, 300);
+    const rimR   = new THREE.PointLight(readToken("--color-accent-secondary", "#FFB84D"), 16, 300);
     rimR.position.set(220, -80, -150);
 
-    const rimTop = new THREE.PointLight(0x8B5CF6, 14, 280);
+    const rimTop = new THREE.PointLight(readToken("--color-accent-secondary", "#FFB84D"), 14, 280);
     rimTop.position.set(0, 280, -140);
 
-    const rimBot = new THREE.PointLight(0x3D1FA3, 12, 280);
+    const rimBot = new THREE.PointLight(readToken("--color-gradient-start", "#1F3350"), 12, 280);
     rimBot.position.set(0, -280, -130);
 
     scene.add(ambient, key, rimL, rimR, rimTop, rimBot);
@@ -250,7 +279,7 @@ export default function EventCloudMascot({
       }
 
       colourTimer = (colourTimer + delta) % CYCLE_DURATION;
-      const col   = samplePalette(colourTimer / CYCLE_DURATION);
+      const col   = samplePalette(boundaryStops, colourTimer / CYCLE_DURATION);
 
       const breathe = 1 + Math.sin(elapsed * 1.2) * 0.22;
       rimL.color.copy(col);   rimL.intensity   = 16 * breathe;

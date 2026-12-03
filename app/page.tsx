@@ -89,7 +89,7 @@ export default function HomePage() {
   return (
     <>
       {/* ── Hero ─────────────────────────────────────────────────────────── */}
-      <section className="relative min-h-[80dvh] flex flex-col items-center justify-start overflow-hidden pt-2 pb-12 animated-gradient">
+      <section className="min-h-[80dvh] flex flex-col items-center justify-center md:justify-start overflow-hidden pt-20 md:pt-2 pb-12 animated-gradient">
         {/* Soft dark vignette to keep text legible over the moving gradient */}
         <div
           className="home-hero-vignette absolute inset-0 pointer-events-none"

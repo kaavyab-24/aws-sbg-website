@@ -84,12 +84,12 @@ function HeroScene() {
     if (!container) return;
 
     const size = container.clientWidth || 820;
-    const accentPrimary = cssVar("--color-accent-primary", "#6B3FD4");
-    const accentSecondary = cssVar("--color-accent-secondary", "#8B5CF6");
-    const heroEarthTint = cssVar("--color-hero-earth-tint", "#C9B8FF");
-    const heroAmbient = cssVar("--color-hero-ambient", "#4A2D9C");
-    const heroLabel = cssVar("--color-hero-label", "rgba(169, 156, 192, 0.95)");
-    const heroShadow = cssVar("--color-hero-shadow", "rgba(10, 10, 15, 0.9)");
+    const accentPrimary = cssVar("--color-accent-primary", "#FF9900");
+    const accentSecondary = cssVar("--color-accent-secondary", "#FFB84D");
+    const heroEarthTint = cssVar("--color-hero-earth-tint", "#FFD9A0");
+    const heroAmbient = cssVar("--color-hero-ambient", "#8A5A1A");
+    const heroLabel = cssVar("--color-hero-label", "rgba(170, 183, 184, 0.95)");
+    const heroShadow = cssVar("--color-hero-shadow", "rgba(13, 22, 33, 0.9)");
 
     const scene = new THREE.Scene();
     const camera = new THREE.PerspectiveCamera(45, 1, 0.1, 100);

@@ -28,15 +28,16 @@ export default function CloudMascot({
     if (!container) return;
 
     const accent = typeof window === "undefined"
-      ? "#8B5CF6"
-      : getComputedStyle(document.documentElement).getPropertyValue("--color-accent-secondary").trim() || "#8B5CF6";
+      ? "#FFB84D"
+      : getComputedStyle(document.documentElement).getPropertyValue("--color-accent-secondary").trim() || "#FFB84D";
 
     const scene = new THREE.Scene();
     const camera = new THREE.PerspectiveCamera(45, 1, 0.1, 5000);
 
     const renderer = new THREE.WebGLRenderer({ alpha: true, antialias: true });
     renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
-    renderer.setSize(size, size);
+    const first = Math.min(size, container.clientWidth || size);
+    renderer.setSize(first, first);
     renderer.setClearColor(COLOR_BLACK, 0);
     renderer.toneMapping = THREE.ACESFilmicToneMapping;
     renderer.toneMappingExposure = 1.2;

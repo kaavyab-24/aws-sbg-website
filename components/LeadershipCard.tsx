@@ -1,4 +1,5 @@
 // components/LeadershipCard.tsx
+import { toColor, tint } from "@/lib/colors";
 import Image from "next/image";
 import type { CSSProperties } from "react";
 import type { TeamMember } from "@/types/team";
@@ -47,8 +48,8 @@ export default function LeadershipCard({
   return (
     <div
       // Assumes member.rgb looks like "124, 58, 237". Adjust if yours differs.
-      style={{ "--c": `rgb(${member.rgb})` } as CSSProperties}
-      className={`group flex overflow-hidden rounded-2xl border border-white/[0.12] bg-[#171027] transition-all duration-300 hover:-translate-y-1 hover:border-[color:var(--c)] hover:shadow-[0_20px_50px_-16px_var(--c)] ${s.card}`}
+      style={{ "--c": toColor(member.rgb) } as CSSProperties}
+      className={`group flex overflow-hidden rounded-2xl border border-white/[0.12] bg-[color:var(--color-glass)] transition-all duration-300 hover:-translate-y-1 hover:border-[color:var(--c)] hover:shadow-[0_20px_50px_-16px_var(--c)] ${s.card}`}
     >
       {/* Photo */}
       <div
@@ -66,7 +67,7 @@ export default function LeadershipCard({
           <div
             aria-hidden="true"
             className="flex h-full w-full items-center justify-center text-2xl font-semibold text-primary"
-            style={{ background: `rgba(${member.rgb}, 0.25)` }}
+            style={{ background: tint(member.rgb, 0.25) }}
           >
             {member.initials}
           </div>

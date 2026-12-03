@@ -24,9 +24,9 @@ export default function ConnectPage() {
       {/* HERO */}
       <section className="hero-team-bg grid-bg relative overflow-hidden pb-10 pt-28 md:pb-14 md:pt-36">
         <div aria-hidden="true" className="pointer-events-none absolute inset-0">
-          <div className="absolute -right-40 top-10 h-[500px] w-[500px] rounded-full bg-purple-600/[0.10] blur-[120px]" />
-          <div className="absolute -left-40 bottom-0 h-[350px] w-[350px] rounded-full bg-blue-500/[0.07] blur-[120px]" />
-          <div className="absolute inset-x-0 bottom-0 h-24 bg-gradient-to-t from-[#0d0c12] to-transparent" />
+          <div className="absolute -right-40 top-10 h-[500px] w-[500px] rounded-full bg-[color:color-mix(in_srgb,var(--color-accent-primary)_10%,transparent)] blur-[120px]" />
+          <div className="absolute -left-40 bottom-0 h-[350px] w-[350px] rounded-full bg-[color:color-mix(in_srgb,var(--color-tone-blue)_7%,transparent)] blur-[120px]" />
+          <div className="absolute inset-x-0 bottom-0 h-24 bg-gradient-to-t from-[color:var(--color-bg-primary)] to-transparent" />
         </div>
 
         <div className="relative mx-auto w-full max-w-7xl px-6">
@@ -64,7 +64,7 @@ export default function ConnectPage() {
                       {...(external
                         ? { target: "_blank", rel: "noopener noreferrer" }
                         : {})}
-                      className={`group flex items-center gap-5 rounded-2xl border bg-[#171027] transition-all duration-300 hover:-translate-y-1 hover:border-accent hover:shadow-[0_16px_40px_-16px_rgba(124,58,237,0.6)] ${
+                      className={`group flex items-center gap-5 rounded-2xl border bg-[color:var(--color-glass)] transition-all duration-300 hover:-translate-y-1 hover:border-accent hover:shadow-[0_16px_40px_-16px_color-mix(in_srgb,var(--color-accent-primary)_60%,transparent)] ${
                         link.featured
                           ? "border-white/[0.16] p-7 md:p-8"
                           : "border-white/[0.10] p-6"

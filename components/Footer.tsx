@@ -5,11 +5,11 @@ import { CloudLightning } from '@phosphor-icons/react/dist/ssr'
 export default function Footer() {
   return (
     <footer className="bg-secondary border-t-default">
-      <div className="max-w-7xl mx-auto px-6 py-16">
-        <div className="grid grid-cols-1 md:grid-cols-12 gap-12">
+      <div className="max-w-7xl mx-auto px-6 py-10 md:py-16">
+        <div className="grid grid-cols-2 md:grid-cols-12 gap-x-6 gap-y-8 md:gap-12">
 
           {/* Brand */}
-          <div className="md:col-span-4">
+          <div className="col-span-2 md:col-span-4">
             <Link href="/" className="flex items-center gap-2.5 mb-4 w-fit">
               <div
                 className="chip w-8 h-8 rounded-lg flex items-center justify-center"
@@ -79,7 +79,7 @@ export default function Footer() {
           </div>
 
           {/* Contact */}
-          <div className="md:col-span-2">
+          <div className="col-span-2 md:col-span-2">
             <p className="text-xs font-semibold uppercase tracking-widest mb-4 text-muted">
               Contact
             </p>
@@ -99,7 +99,7 @@ export default function Footer() {
         </div>
 
         {/* Bottom bar */}
-        <div className="mt-16 pt-8 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 border-top-faint">
+        <div className="mt-10 md:mt-16 pt-6 md:pt-8 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 border-top-faint">
           <p className="text-xs text-muted">
             &copy; 2025 AWS Cloud Club — University of Melbourne. All rights reserved.
           </p>

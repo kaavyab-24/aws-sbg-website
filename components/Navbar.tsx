@@ -1,6 +1,6 @@
 'use client'
 
-import { useState, useEffect } from 'react'
+import { useState, useEffect, Fragment } from 'react'
 import Link from 'next/link'
 import { UMSU_JOIN_URL } from '@/lib/links'
 import { usePathname } from 'next/navigation'
@@ -71,10 +71,10 @@ export default function Navbar() {
           transition-colors duration-300
           ${
             isCompact
-              ? 'bg-[#171027]/25 border-white/[0.08] shadow-[0_3px_18px_rgba(0,0,0,0.12)]'
+              ? 'bg-[color:color-mix(in_srgb,var(--color-glass)_25%,transparent)] border-white/[0.08] shadow-[0_3px_18px_rgba(0,0,0,0.12)]'
               : scrolled
-                ? 'bg-[#100b20]/60 border-white/[0.16] shadow-[0_10px_40px_rgba(0,0,0,0.28),inset_0_1px_0_rgba(255,255,255,0.12)]'
-                : 'bg-[#171027]/40 border-white/[0.16] shadow-[0_8px_35px_rgba(0,0,0,0.12),inset_0_1px_0_rgba(255,255,255,0.12)]'
+                ? 'bg-[color:color-mix(in_srgb,var(--color-glass-deep)_60%,transparent)] border-white/[0.16] shadow-[0_10px_40px_rgba(0,0,0,0.28),inset_0_1px_0_rgba(255,255,255,0.12)]'
+                : 'bg-[color:color-mix(in_srgb,var(--color-glass)_40%,transparent)] border-white/[0.16] shadow-[0_8px_35px_rgba(0,0,0,0.12),inset_0_1px_0_rgba(255,255,255,0.12)]'
           }
         `}
       >
@@ -87,7 +87,7 @@ export default function Navbar() {
               animate={{ opacity: 1, scale: 1 }}
               exit={{ opacity: 0, scale: 0.96 }}
               transition={{ duration: 0.18 }}
-              className="absolute inset-0 grid grid-cols-[1fr_auto_1fr] items-center px-4 sm:px-6"
+              className="absolute inset-0 grid grid-cols-[minmax(0,1fr)_auto] md:grid-cols-[1fr_auto_1fr] items-center px-4 sm:px-6"
             >
               {/* Logo */}
               <Link
@@ -113,27 +113,29 @@ export default function Navbar() {
                 </span>
               </Link>
 
-              {/* Desktop Navigation */}
+                            {/* Desktop Navigation */}
               <nav className="hidden md:flex items-center gap-1 p-1 rounded-full bg-white/[0.025] border border-white/[0.08]">
-                {navLinks.map((link) => {
+                {navLinks.map((link, i) => {
                   const active = pathname === link.href
 
                   return (
-                    <Link
-                      key={link.href}
-                      href={link.href}
-                      className={`
-                        px-5 py-2.5 rounded-full text-sm font-medium
-                        transition-all duration-300
-                        ${
-                          active
-                            ? 'bg-white/[0.12] text-primary shadow-sm'
-                            : 'text-secondary hover:text-primary hover:bg-white/[0.07]'
-                        }
-                      `}
-                    >
-                      {link.label}
-                    </Link>
+                    <Fragment key={link.href}>
+                      {i > 0 && <span aria-hidden className="h-4 w-px bg-white/[0.14]" />}
+                      <Link
+                        href={link.href}
+                        className={`
+                          px-5 py-2.5 rounded-full text-sm font-medium
+                          transition-all duration-300
+                          ${
+                            active
+                              ? 'bg-white/[0.12] text-primary shadow-sm'
+                              : 'text-secondary hover:text-primary hover:bg-white/[0.07]'
+                          }
+                        `}
+                      >
+                        {link.label}
+                      </Link>
+                    </Fragment>
                   )
                 })}
               </nav>
@@ -146,11 +148,11 @@ export default function Navbar() {
                   rel="noopener noreferrer"
                   className="
                     px-5 py-2.5 rounded-full text-sm font-semibold
-                    text-white
-                    bg-gradient-to-r from-[#7045D5] to-[#9665F5]
+                    text-[color:var(--color-on-accent)]
+                    bg-gradient-to-r from-[color:var(--color-accent-primary)] to-[color:var(--color-accent-secondary)]
                     border border-white/15
-                    shadow-[0_4px_18px_rgba(126,87,230,0.25)]
-                    hover:shadow-[0_5px_25px_rgba(126,87,230,0.45)]
+                    shadow-[0_4px_18px_color-mix(in_srgb,var(--color-accent-secondary)_25%,transparent)]
+                    hover:shadow-[0_5px_25px_color-mix(in_srgb,var(--color-accent-secondary)_45%,transparent)]
                     hover:brightness-110
                     active:scale-[0.97]
                     transition-all duration-300
@@ -218,7 +220,7 @@ export default function Navbar() {
             className="
               md:hidden absolute top-[76px] inset-x-4
               p-3 rounded-[26px]
-              bg-[#171027]/90 backdrop-blur-2xl
+              bg-[color:color-mix(in_srgb,var(--color-glass)_90%,transparent)] backdrop-blur-2xl
               border border-white/[0.12]
               shadow-[0_15px_45px_rgba(0,0,0,0.4)]
               flex flex-col gap-1
@@ -250,8 +252,8 @@ export default function Navbar() {
               onClick={() => setMobileOpen(false)}
               className="
                 mt-2 px-5 py-3.5 rounded-2xl
-                text-sm font-semibold text-white text-center
-                bg-gradient-to-r from-[#7045D5] to-[#9665F5]
+                text-sm font-semibold text-[color:var(--color-on-accent)] text-center
+                bg-gradient-to-r from-[color:var(--color-accent-primary)] to-[color:var(--color-accent-secondary)]
               "
             >
               Join the Club

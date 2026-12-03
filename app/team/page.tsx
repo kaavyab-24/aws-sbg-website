@@ -68,9 +68,9 @@ export default function TeamPage() {
       ===================================================== */}
       <section className="hero-team-bg grid-bg relative overflow-hidden pb-10 pt-28 md:pb-14 md:pt-36">
         <div aria-hidden="true" className="pointer-events-none absolute inset-0">
-          <div className="absolute -right-40 top-10 h-[500px] w-[500px] rounded-full bg-purple-600/[0.10] blur-[120px]" />
-          <div className="absolute -left-40 bottom-0 h-[350px] w-[350px] rounded-full bg-blue-500/[0.07] blur-[120px]" />
-          <div className="absolute inset-x-0 bottom-0 h-24 bg-gradient-to-t from-[#0d0c12] to-transparent" />
+          <div className="absolute -right-40 top-10 h-[500px] w-[500px] rounded-full bg-[color:color-mix(in_srgb,var(--color-accent-primary)_10%,transparent)] blur-[120px]" />
+          <div className="absolute -left-40 bottom-0 h-[350px] w-[350px] rounded-full bg-[color:color-mix(in_srgb,var(--color-tone-blue)_7%,transparent)] blur-[120px]" />
+          <div className="absolute inset-x-0 bottom-0 h-24 bg-gradient-to-t from-[color:var(--color-bg-primary)] to-transparent" />
         </div>
 
         <div className="relative mx-auto w-full max-w-7xl px-6">
@@ -188,7 +188,7 @@ export default function TeamPage() {
       <section className="border-t border-white/[0.08] py-12 md:py-16">
         <div className="mx-auto max-w-7xl px-6">
           <AnimatedSection>
-            <div className="flex flex-col gap-8 rounded-3xl border border-white/[0.12] bg-[#171027] px-7 py-8 md:flex-row md:items-center md:justify-between md:px-10">
+            <div className="flex flex-col gap-8 rounded-3xl border border-white/[0.12] bg-[color:var(--color-glass)] px-7 py-8 md:flex-row md:items-center md:justify-between md:px-10">
               <div className="max-w-xl">
                 <h2 className="text-2xl font-bold tracking-[-0.03em] text-primary md:text-3xl">
                   Your ideas belong here.
@@ -216,7 +216,7 @@ export default function TeamPage() {
 
               <a
                 href={JOIN_URL}
-                className="inline-flex w-fit shrink-0 items-center rounded-full bg-accent px-7 py-3.5 text-sm font-semibold text-white transition-opacity hover:opacity-90"
+                className="inline-flex w-fit shrink-0 items-center rounded-full bg-accent px-7 py-3.5 text-sm font-semibold text-[color:var(--color-on-accent)] transition-opacity hover:opacity-90"
               >
                 Join the club
               </a>

@@ -1,6 +1,7 @@
 
 "use client";
 
+import { toColor, tint } from "@/lib/colors";
 import { useState } from "react";
 
 interface TeamCardProps {
@@ -48,10 +49,10 @@ export default function TeamCard({
       style={{
         background: "var(--color-card)",
         borderColor: hovered
-          ? `rgba(${rgb}, 0.5)`
+          ? tint(rgb, 0.5)
           : "var(--color-border)",
         boxShadow: hovered
-          ? `0 16px 45px rgba(${rgb}, 0.13)`
+          ? `0 16px 45px ${tint(rgb, 0.13)}`
           : "0 5px 24px rgba(0,0,0,0.08)",
       }}
       onMouseEnter={() => setHovered(true)}
@@ -64,7 +65,7 @@ export default function TeamCard({
             ? "h-64 w-full sm:h-auto sm:min-h-[340px] sm:w-[43%]"
             : "h-64 w-full"
         }`}
-        style={{ background: `rgba(${rgb}, 0.12)` }}
+        style={{ background: tint(rgb, 0.12) }}
       >
         {image ? (
           <img
@@ -80,8 +81,8 @@ export default function TeamCard({
           <div
             className="flex h-full min-h-[220px] items-center justify-center text-6xl font-semibold"
             style={{
-              background: `linear-gradient(145deg, rgba(${rgb}, 0.24), rgba(${rgb}, 0.04))`,
-              color: `rgba(${rgb}, 1)`,
+              background: `linear-gradient(145deg, ${tint(rgb, 0.24)}, ${tint(rgb, 0.04)})`,
+              color: toColor(rgb),
             }}
           >
             {initials}
@@ -89,7 +90,7 @@ export default function TeamCard({
         )}
 
         {/* Image overlay */}
-        <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-[#100B1D]/70 via-transparent to-transparent" />
+        <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-[color:color-mix(in_srgb,var(--color-glass-deep)_70%,transparent)] via-transparent to-transparent" />
 
         {featured && (
           <div className="absolute left-5 top-5 rounded-full border border-white/20 bg-black/30 px-3 py-1.5 text-[10px] font-semibold uppercase tracking-[0.18em] text-white backdrop-blur-md">
@@ -100,7 +101,7 @@ export default function TeamCard({
         {/* Individual accent */}
         <div
           className="absolute bottom-5 left-5 h-1 w-12 rounded-full"
-          style={{ background: `rgba(${rgb}, 0.95)` }}
+          style={{ background: tint(rgb, 0.95) }}
         />
       </div>
 
