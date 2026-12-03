@@ -5,8 +5,13 @@ import { MapPinIcon, UsersIcon, ArrowRightIcon, ClockIcon } from '@phosphor-icon
 import AnimatedSection from '@/components/AnimatedSection'
 import HeroEventWords from '@/components/HeroEventWords'
 import EventCarousel from '@/components/EventCarousel'
-//import EventCloudMascot from '@/components/EventCloudMascot'
+import UpcomingEmptyState from '@/components/UpcomingEmptyState'
 import { pastEvents, upcomingEvents } from './data'
+import { getUpcomingEvents } from './upcoming'
+
+// Re-check the date every hour so events that have passed drop off the page
+// without needing a redeploy.
+export const revalidate = 3600
 
 function CategoryBadge({ label, tone }: { label: string; tone: string }) {
   return <span className={`badge badge-tone tone-${tone}`}>{label}</span>
@@ -20,6 +25,9 @@ const stats = [
 ]
 
 export default function EventsPage() {
+  // Hides events whose date has passed (Melbourne time) and sorts soonest-first.
+  const upcoming = getUpcomingEvents(upcomingEvents)
+
   return (
     <>
       {/* ── Hero ─────────────────────────────────────────────────────────────── */}
@@ -44,15 +52,9 @@ export default function EventsPage() {
         <div className="events-hero-orb-right absolute pointer-events-none" />
 
         <div className="relative z-10 max-w-7xl mx-auto px-6">
-          {/*
-           * Two-column layout matching about/page.tsx:
-           * left  → heading + CTA + stats (takes remaining space)
-           * right → mascot (shrink-0 so it never compresses)
-           * On mobile they stack vertically, mascot moves below the copy.
-           */}
+          {/* Hero copy: heading + CTA + stats */}
           <div className="flex flex-col lg:flex-row items-start lg:items-center justify-between gap-10">
 
-            {/* ── Left column ─────────────────────────────────────────────── */}
             <div className="flex-1 min-w-0">
               <AnimatedSection>
                 <p className="text-xs font-semibold uppercase tracking-widest mb-6 text-accent">
@@ -108,17 +110,6 @@ export default function EventsPage() {
               </AnimatedSection>
             </div>
 
-            {/* ── Right column — mascot ────────────────────────────────────── */}
-            {/*
-             * hidden on mobile (below md) to keep the hero clean on small screens.
-             * Appears from lg breakpoint, matching the about page behaviour.
-             * The mascot is 320 px — same as the about page CloudMascot (300 px)
-             * but slightly larger because the events hero has more vertical space.
-             */}
-            {/* <div className="hidden lg:flex shrink-0 items-center justify-center self-center">
-              <EventCloudMascot size={320} /> 
-            </div> */}
-
           </div>
         </div>
       </section>
@@ -155,83 +146,87 @@ export default function EventsPage() {
         <AnimatedSection>
           <div className="flex items-center gap-3 mb-12">
             <span className="bg-accent w-2 h-2 rounded-full animate-pulse" />
-            <h2 className="text-2xl font-bold tracking-tighter text-primary">Past and upcoming events</h2>
+            <h2 className="text-2xl font-bold tracking-tighter text-primary">Upcoming events</h2>
           </div>
         </AnimatedSection>
 
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-10 py-4 px-2">
-          {upcomingEvents.map((event, i) => (
-            <AnimatedSection key={event.id} delay={i * 0.1} className="h-full">
-              <div className={`upcoming-card-outer tone-${event.categoryTone}`}>
-                <div className={`upcoming-event-card tone-${event.categoryTone}`}>
-                  <div className="upcoming-event-card-inner">
-                    {/* Poster */}
-                    <div className="event-poster-slot">
-                      {event.posterUrl ? (
-                        <Image
-                          src={event.posterUrl}
-                          alt={event.title}
-                          fill
-                          className="object-contain"
-                          sizes="(max-width: 768px) 100vw, 50vw"
-                        />
-                      ) : (
-                        <div className="event-poster-label">
-                          <span className="text-xs font-mono font-semibold uppercase tracking-widest opacity-60">
-                            {event.category}
-                          </span>
-                          <span className="text-[10px] opacity-40">Poster coming soon</span>
-                        </div>
-                      )}
-                    </div>
-
-                    {/* Content */}
-                    <div className="p-6 flex flex-col flex-1">
-                      <div className="flex flex-wrap items-center gap-2 mb-3">
-                        <CategoryBadge label={event.category} tone={event.categoryTone} />
-                        <span className="font-mono text-xs text-muted">{event.date}</span>
-                        <span className="badge badge-tone tone-green">Open</span>
-                        {event.isHybrid && (
-                          <span className="badge badge-tone tone-blue">Hybrid</span>
+        {upcoming.length > 0 ? (
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-10 py-4 px-2">
+            {upcoming.map((event, i) => (
+              <AnimatedSection key={event.id} delay={i * 0.1} className="h-full">
+                <div className={`upcoming-card-outer tone-${event.categoryTone}`}>
+                  <div className={`upcoming-event-card tone-${event.categoryTone}`}>
+                    <div className="upcoming-event-card-inner">
+                      {/* Poster */}
+                      <div className="event-poster-slot">
+                        {event.posterUrl ? (
+                          <Image
+                            src={event.posterUrl}
+                            alt={event.title}
+                            fill
+                            className="object-contain"
+                            sizes="(max-width: 768px) 100vw, 50vw"
+                          />
+                        ) : (
+                          <div className="event-poster-label">
+                            <span className="text-xs font-mono font-semibold uppercase tracking-widest opacity-60">
+                              {event.category}
+                            </span>
+                            <span className="text-[10px] opacity-40">Poster coming soon</span>
+                          </div>
                         )}
                       </div>
 
-                      <h3 className="text-lg font-semibold tracking-tight mb-2 text-primary leading-snug">
-                        {event.title}
-                      </h3>
-                      <p className="text-sm leading-relaxed text-muted mb-4 line-clamp-3">
-                        {event.description}
-                      </p>
+                      {/* Content */}
+                      <div className="p-6 flex flex-col flex-1">
+                        <div className="flex flex-wrap items-center gap-2 mb-3">
+                          <CategoryBadge label={event.category} tone={event.categoryTone} />
+                          <span className="font-mono text-xs text-muted">{event.date}</span>
+                          <span className="badge badge-tone tone-green">Open</span>
+                          {event.isHybrid && (
+                            <span className="badge badge-tone tone-blue">Hybrid</span>
+                          )}
+                        </div>
 
-                      <div className="space-y-1.5 mb-5">
-                        {[
-                          { icon: ClockIcon,  text: event.time },
-                          { icon: MapPinIcon, text: event.location },
-                          { icon: UsersIcon,  text: `${event.spotsLeft} spots remaining` },
-                        ].map(({ icon: Icon, text }) => (
-                          <div key={text} className="flex items-center gap-2 text-xs text-muted">
-                            <Icon size={12} />{text}
-                          </div>
-                        ))}
-                      </div>
+                        <h3 className="text-lg font-semibold tracking-tight mb-2 text-primary leading-snug">
+                          {event.title}
+                        </h3>
+                        <p className="text-sm leading-relaxed text-muted mb-4 line-clamp-3">
+                          {event.description}
+                        </p>
 
-                      <div className="mt-auto">
-                        <a
-                          href={event.instagramUrl ?? 'https://www.instagram.com/awsunimelb/'}
-                          target="_blank"
-                          rel="noopener noreferrer"
-                          className="btn-accent inline-flex items-center gap-2 px-5 py-2.5 rounded-xl font-semibold text-sm active:scale-[0.98]"
-                        >
-                          View on Instagram <ArrowRightIcon size={14} weight="bold" />
-                        </a>
+                        <div className="space-y-1.5 mb-5">
+                          {[
+                            { icon: ClockIcon,  text: event.time },
+                            { icon: MapPinIcon, text: event.location },
+                            { icon: UsersIcon,  text: `${event.spotsLeft} spots remaining` },
+                          ].map(({ icon: Icon, text }) => (
+                            <div key={text} className="flex items-center gap-2 text-xs text-muted">
+                              <Icon size={12} />{text}
+                            </div>
+                          ))}
+                        </div>
+
+                        <div className="mt-auto">
+                          <a
+                            href={event.instagramUrl ?? 'https://www.instagram.com/awsunimelb/'}
+                            target="_blank"
+                            rel="noopener noreferrer"
+                            className="btn-accent inline-flex items-center gap-2 px-5 py-2.5 rounded-xl font-semibold text-sm active:scale-[0.98]"
+                          >
+                            View on Instagram <ArrowRightIcon size={14} weight="bold" />
+                          </a>
+                        </div>
                       </div>
                     </div>
                   </div>
                 </div>
-              </div>
-            </AnimatedSection>
-          ))}
-        </div>
+              </AnimatedSection>
+            ))}
+          </div>
+        ) : (
+          <UpcomingEmptyState />
+        )}
       </section>
 
       {/* ── Register CTA ─────────────────────────────────────────────────────── */}
@@ -268,29 +263,7 @@ export default function EventsPage() {
           </AnimatedSection>
         </div>
       </section>
-
-      {/* ── Never miss an event ──────────────────────────────────────────────── */}
-      <section className="py-20 max-w-7xl mx-auto px-6">
-        <AnimatedSection>
-          <div className="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-6 p-8 rounded-2xl border-default">
-            <div>
-              <h3 className="text-xl font-semibold tracking-tight mb-1 text-primary">
-                Never miss an event
-              </h3>
-              <p className="text-sm text-muted">
-                Members get early access and reserved spots for every workshop
-                and speaker night.
-              </p>
-            </div>
-            <Link
-              href={UMSU_JOIN_URL} target="_blank" rel="noopener noreferrer"
-              className="btn-accent flex items-center gap-2 px-6 py-3 rounded-xl font-semibold text-sm active:scale-[0.98] shrink-0"
-            >
-              Join Now <ArrowRightIcon size={16} weight="bold" />
-            </Link>
-          </div>
-        </AnimatedSection>
-      </section>
+        
     </>
   )
 }

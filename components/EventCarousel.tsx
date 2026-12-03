@@ -5,6 +5,9 @@ import Link from 'next/link'
 import { CalendarBlankIcon, MapPinIcon, UsersIcon, ArrowRightIcon, CaretLeftIcon, CaretRightIcon } from '@phosphor-icons/react/dist/ssr'
 import type { PastEvent } from '@/app/events/data'
 
+// Matches the track's left padding (px-3 / padding-left: 12px in globals.css).
+const TRACK_PAD = 12
+
 function CategoryBadge({ label, tone }: { label: string; tone: string }) {
   return <span className={`badge badge-tone tone-${tone}`}>{label}</span>
 }
@@ -27,7 +30,13 @@ function EventCard({ event, index }: { event: PastEvent; index: number }) {
             return (
               <div className={`event-card-photo ${PHOTO_GRADIENTS[index % PHOTO_GRADIENTS.length]} tone-${event.categoryTone}`}>
                 {photo && (
-                  <Image src={photo} alt={event.title} fill className="object-contain" sizes="360px" />
+                  <Image
+                    src={photo}
+                    alt={event.title}
+                    fill
+                    className="object-contain"
+                    sizes="(max-width: 768px) 85vw, 360px"
+                  />
                 )}
               </div>
             )
@@ -77,6 +86,7 @@ function EventCard({ event, index }: { event: PastEvent; index: number }) {
 export default function EventCarousel({ events }: { events: PastEvent[] }) {
   const trackRef = useRef<HTMLDivElement>(null)
   const [current, setCurrent] = useState(0)
+  const [hasSwiped, setHasSwiped] = useState(false)
   const total = events.length
 
   function scrollTo(index: number) {
@@ -86,18 +96,20 @@ export default function EventCarousel({ events }: { events: PastEvent[] }) {
     if (!track) return
     const card = track.children[clamped] as HTMLElement
     if (!card) return
-    track.scrollTo({ left: card.offsetLeft - 24, behavior: 'smooth' })
+    track.scrollTo({ left: card.offsetLeft - TRACK_PAD, behavior: 'smooth' })
   }
 
   function handleScroll() {
     const track = trackRef.current
     if (!track) return
     const scrollLeft = track.scrollLeft
+    if (scrollLeft > 8) setHasSwiped(true)
+
     let closest = 0
     let minDist = Infinity
     Array.from(track.children).forEach((child, i) => {
       const el = child as HTMLElement
-      const dist = Math.abs(el.offsetLeft - 24 - scrollLeft)
+      const dist = Math.abs(el.offsetLeft - TRACK_PAD - scrollLeft)
       if (dist < minDist) { minDist = dist; closest = i }
     })
     setCurrent(closest)
@@ -105,11 +117,29 @@ export default function EventCarousel({ events }: { events: PastEvent[] }) {
 
   return (
     <div>
-      {/* Track */}
+      {/* Mobile swipe cue: fades out after the first swipe, counter stays */}
+      <div className="md:hidden flex items-center justify-between px-1 mb-1">
+        <p
+          aria-hidden="true"
+          className={`flex items-center gap-1.5 text-xs font-semibold text-accent transition-opacity duration-500 ${
+            hasSwiped ? 'opacity-0' : 'opacity-100'
+          }`}
+        >
+          Swipe to see more
+          <ArrowRightIcon size={14} weight="bold" className="carousel-swipe-arrow" />
+        </p>
+        <p className="font-mono text-xs text-muted" aria-live="polite">
+          {current + 1} / {total}
+        </p>
+      </div>
+
+      {/* Track
+          relative: makes each card's offsetLeft relative to the track.
+          scroll-pl-3: snaps cards flush with the track's left padding. */}
       <div
         ref={trackRef}
         onScroll={handleScroll}
-        className="event-carousel-track"
+        className="event-carousel-track relative scroll-pl-3"
       >
         {events.map((event, i) => (
           <EventCard key={event.id} event={event} index={i} />

@@ -593,13 +593,25 @@ body {
 
 /* Carousel item sizing — animation comes from upcoming-card-outer/event-card */
 .carousel-card {
-  width: 320px;
+  /* Phones: one card fills the row, leaving a ~32px peek of the next card.
+     (percent = track width minus its 12px side padding, hence the 2.5rem) */
+  width: min(calc(100% - 2.5rem), 420px);
   scroll-snap-align: start;
   flex-shrink: 0;
 }
 
 @media (min-width: 768px) {
   .carousel-card { width: 360px; }
+}
+
+/* swipe to see arrow nudge for mobiles */
+@keyframes swipe-nudge {
+  0%, 100% { transform: translateX(0); }
+  50%      { transform: translateX(6px); }
+}
+.carousel-swipe-arrow { animation: swipe-nudge 1.2s ease-in-out infinite; }
+@media (prefers-reduced-motion: reduce) {
+  .carousel-swipe-arrow { animation: none; }
 }
 
 .event-card-photo {
