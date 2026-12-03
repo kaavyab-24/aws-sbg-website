@@ -8,11 +8,13 @@ import {
   Cpu,
   Handshake,
 } from "@phosphor-icons/react/dist/ssr";
-import HeroVisual from "@/components/HeroVisual";
+//import HeroVisual from "@/components/HeroVisual";
+import HeroVisualLazy from "@/components/HeroVisualLazy";
 import AnimatedSection from "@/components/AnimatedSection";
 import CountUp from "@/components/CountUp";
-import CloudMascot from "@/components/CloudMascot";
-import HomeVideoCarousel from "@/components/HomeVideoCarousel";
+//import HomeVideoCarousel from "@/components/HomeVideoCarousel";
+import HomeVideoCarouselLazy from "@/components/HeroVideoCarouselLazy";
+//import CloudMascot from "@/components/CloudMascot";
 
 const awsIcons = [
   "Lambda",
@@ -98,7 +100,7 @@ export default function HomePage() {
           delay={0.1}
           className="flex justify-center w-full relative z-10"
         >
-          <HeroVisual />
+          <HeroVisualLazy />
         </AnimatedSection>
 
         <AnimatedSection delay={0.25} className="w-full relative z-10">
@@ -145,7 +147,7 @@ export default function HomePage() {
         </div>
       </section>
 
-      {/* ── Mascot Introduction ────────────────────────────────────────── */}
+      {/* ── Mascot Introduction ──────────────────────────────────────────
       <section className="py-28 px-6 md:px-12 lg:px-20">
         <div className="mx-auto max-w-6xl flex flex-col md:flex-row items-center gap-10 md:gap-16">
           <AnimatedSection delay={0.1} className="flex-1">
@@ -171,7 +173,7 @@ export default function HomePage() {
             <CloudMascot size={500} />
           </div>
         </div>
-      </section>
+      </section> */}
 
       {/* ── Event Video Carousel ───────────────────────────────────────── */}
       <section id="in-action" className="py-24 scroll-mt-nav border-t-default bg-overlay-30">
@@ -196,7 +198,7 @@ export default function HomePage() {
           </AnimatedSection>
 
           <AnimatedSection delay={0.08}>
-            <HomeVideoCarousel />
+            <HomeVideoCarouselLazy />
           </AnimatedSection>
         </div>
       </section>

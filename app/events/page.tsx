@@ -5,7 +5,7 @@ import { MapPinIcon, UsersIcon, ArrowRightIcon, ClockIcon } from '@phosphor-icon
 import AnimatedSection from '@/components/AnimatedSection'
 import HeroEventWords from '@/components/HeroEventWords'
 import EventCarousel from '@/components/EventCarousel'
-import EventCloudMascot from '@/components/EventCloudMascot'
+//import EventCloudMascot from '@/components/EventCloudMascot'
 import { pastEvents, upcomingEvents } from './data'
 
 function CategoryBadge({ label, tone }: { label: string; tone: string }) {
@@ -115,9 +115,9 @@ export default function EventsPage() {
              * The mascot is 320 px — same as the about page CloudMascot (300 px)
              * but slightly larger because the events hero has more vertical space.
              */}
-            <div className="hidden lg:flex shrink-0 items-center justify-center self-center">
+            {/* <div className="hidden lg:flex shrink-0 items-center justify-center self-center">
               <EventCloudMascot size={320} />
-            </div>
+            </div> */}
 
           </div>
         </div>
