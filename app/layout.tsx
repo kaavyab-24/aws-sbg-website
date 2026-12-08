@@ -3,6 +3,7 @@ import { Geist, Geist_Mono } from "next/font/google";
 import "./globals.css";
 import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
+import { club, siteDescription, siteTitle } from "@/content/club";
 
 const geistSans = Geist({
   variable: "--font-geist-sans",
@@ -17,16 +18,9 @@ const geistMono = Geist_Mono({
 });
 
 export const metadata: Metadata = {
-  title: "AWS Student Builder Group — University of Melbourne",
-  description:
-    "The official AWS Cloud Club at the University of Melbourne. Building the next generation of cloud engineers, architects, and innovators.",
-  keywords: [
-    "AWS",
-    "Cloud Computing",
-    "University of Melbourne",
-    "Cloud Club",
-    "Amazon Web Services",
-  ],
+  title: siteTitle,
+  description: siteDescription,
+  keywords: club.seoKeywords,
 };
 
 export default function RootLayout({

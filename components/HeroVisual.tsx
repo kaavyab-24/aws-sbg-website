@@ -2,6 +2,7 @@
 
 import { useEffect, useRef, useState } from "react";
 import * as THREE from "three";
+import { hero } from "@/content/home";
 
 const COLOR_BLACK = 0x000000;
 const COLOR_WHITE = 0xffffff;
@@ -362,8 +363,8 @@ function HeroScene() {
 }
 
 /* ── Typewriter title ─────────────────────────────────────────────────── */
-const LINE1 = "Build the future";
-const LINE2 = "on the cloud";
+// The two lines typed over the globe live in content/home.ts (hero.globeTitle).
+const [LINE1 = "", LINE2 = ""] = hero.globeTitle;
 const TYPE_SPEED = 60;
 const START_DELAY = 800;
 const LINE_PAUSE = 500; // pause between lines

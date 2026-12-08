@@ -3,7 +3,8 @@ import { useRef, useState } from 'react'
 import Image from 'next/image'
 import Link from 'next/link'
 import { CalendarBlankIcon, MapPinIcon, UsersIcon, ArrowRightIcon, CaretLeftIcon, CaretRightIcon } from '@phosphor-icons/react/dist/ssr'
-import type { PastEvent } from '@/app/events/data'
+import type { PastEvent } from '@/types/events'
+import { pastSection } from '@/content/events'
 
 // Matches the track's left padding (px-3 / padding-left: 12px in globals.css).
 const TRACK_PAD = 12
@@ -60,7 +61,7 @@ function EventCard({ event, index }: { event: PastEvent; index: number }) {
               {[
                 { icon: CalendarBlankIcon, text: event.date },
                 { icon: MapPinIcon,        text: event.location },
-                ...(event.attendees ? [{ icon: UsersIcon, text: `${event.attendees} attended` }] : []),
+                ...(event.attendees ? [{ icon: UsersIcon, text: `${event.attendees} ${pastSection.attended}` }] : []),
               ].map(({ icon: Icon, text }) => (
                 <div key={text} className="flex items-center gap-2 text-xs text-muted">
                   <Icon size={12} />{text}
@@ -73,7 +74,7 @@ function EventCard({ event, index }: { event: PastEvent; index: number }) {
                 href={`/events/${event.id}`}
                 className="btn-ghost inline-flex items-center gap-2 px-5 py-2.5 rounded-xl font-semibold text-sm"
               >
-                View recap <ArrowRightIcon size={14} weight="bold" />
+                {pastSection.recapButton} <ArrowRightIcon size={14} weight="bold" />
               </Link>
             </div>
           </div>
@@ -125,7 +126,7 @@ export default function EventCarousel({ events }: { events: PastEvent[] }) {
             hasSwiped ? 'opacity-0' : 'opacity-100'
           }`}
         >
-          Swipe to see more
+          {pastSection.swipeHint}
           <ArrowRightIcon size={14} weight="bold" className="carousel-swipe-arrow" />
         </p>
         <p className="font-mono text-xs text-muted" aria-live="polite">

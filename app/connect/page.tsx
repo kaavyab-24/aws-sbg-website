@@ -2,16 +2,14 @@
 import type { Metadata } from "next";
 import AnimatedSection from "@/components/AnimatedSection";
 import ConnectIcon from "@/components/ConnectIcon";
-import connectDataJson from "@/data/connect.json";
-import type { ConnectData } from "@/types/connect";
+import { connectPage as data, noLinksMessage, pageInfo } from "@/content/connect";
+
+// The text and links on this page live in content/connect.ts.
 
 export const metadata: Metadata = {
-  title: "Connect | AWS Cloud Club UniMelb",
-  description:
-    "Find the AWS Cloud Club at the University of Melbourne on Discord, Instagram, YouTube and more.",
+  title: pageInfo.title,
+  description: pageInfo.description,
 };
-
-const data = connectDataJson as ConnectData;
 
 // Links with an empty href stay hidden until you fill them in.
 const links = data.links.filter((link) => link.href.trim() !== "");
@@ -20,7 +18,7 @@ const isExternal = (href: string) => /^https?:\/\//i.test(href);
 
 export default function ConnectPage() {
   return (
-    <main className="overflow-hidden">
+    <div className="overflow-hidden">
       {/* HERO */}
       <section className="hero-team-bg grid-bg relative overflow-hidden pb-10 pt-28 md:pb-14 md:pt-36">
         <div aria-hidden="true" className="pointer-events-none absolute inset-0">
@@ -110,10 +108,10 @@ export default function ConnectPage() {
           </div>
         ) : (
           <p className="rounded-xl border border-white/[0.08] p-6 text-sm text-secondary">
-            Our links are coming soon.
+            {noLinksMessage}
           </p>
         )}
       </section>
-    </main>
+    </div>
   );
 }

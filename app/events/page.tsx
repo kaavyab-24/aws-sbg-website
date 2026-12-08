@@ -1,13 +1,18 @@
 import Image from 'next/image'
 import Link from 'next/link'
-import { UMSU_JOIN_URL } from '@/lib/links'
 import { MapPinIcon, UsersIcon, ArrowRightIcon, ClockIcon } from '@phosphor-icons/react/dist/ssr'
 import AnimatedSection from '@/components/AnimatedSection'
 import HeroEventWords from '@/components/HeroEventWords'
 import EventCarousel from '@/components/EventCarousel'
 import UpcomingEmptyState from '@/components/UpcomingEmptyState'
-import { pastEvents, upcomingEvents } from './data'
+import HighlightedText from '@/components/HighlightedText'
+import { club } from '@/content/club'
+import { pastEvents, upcomingEvents } from '@/content/event-list'
+import { hero, heroStats, upcomingSection, pastSection, membershipBanner } from '@/content/events'
 import { getUpcomingEvents } from './upcoming'
+
+// All the text on this page lives in content/events.ts,
+// and the events themselves in content/event-list.ts.
 
 // Re-check the date every hour so events that have passed drop off the page
 // without needing a redeploy.
@@ -16,13 +21,6 @@ export const revalidate = 3600
 function CategoryBadge({ label, tone }: { label: string; tone: string }) {
   return <span className={`badge badge-tone tone-${tone}`}>{label}</span>
 }
-
-const stats = [
-  { value: '30+', label: 'Events & workshops' },
-  { value: '50+', label: 'Active members' },
-  { value: '3',   label: 'Industry partners' },
-  { value: '48h', label: 'Longest hackathon' },
-]
 
 export default function EventsPage() {
   // Hides events whose date has passed (Melbourne time) and sorts soonest-first.
@@ -35,8 +33,8 @@ export default function EventsPage() {
         {/* Background reel from our events — muted, looping, decorative */}
         <video
           className="events-hero-video absolute inset-0 w-full h-full object-cover pointer-events-none"
-          src="/events/events-hero.mp4"
-          poster="/events/events-hero-poster.jpg"
+          src={hero.backgroundVideo}
+          poster={hero.backgroundVideoPoster}
           autoPlay
           muted
           loop
@@ -55,26 +53,25 @@ export default function EventsPage() {
           {/* Hero copy: heading + CTA + stats */}
           <div className="flex flex-col lg:flex-row items-start lg:items-center justify-between gap-10">
 
-            <div className="flex-1 min-w-0">
+            <div className="flex-1 min-w-0 w-full">
               <AnimatedSection>
                 <p className="text-xs font-semibold uppercase tracking-widest mb-6 text-accent">
-                  Events
+                  {hero.label}
                 </p>
               </AnimatedSection>
 
               <AnimatedSection delay={0.06}>
                 <h1 className="text-5xl md:text-6xl lg:text-7xl font-bold tracking-tighter leading-[1.05] max-w-4xl mb-6 text-primary">
-                  We run&nbsp;
-                  <HeroEventWords />
+                  {hero.headingBefore}&nbsp;
+                  <HeroEventWords words={hero.rotatingWords} />
                   <br />
-                  <span className="text-muted">that move careers.</span>
+                  <span className="text-muted">{hero.headingAfter}</span>
                 </h1>
               </AnimatedSection>
 
               <AnimatedSection delay={0.12}>
                 <p className="text-base leading-relaxed max-w-[52ch] text-secondary mb-10">
-                  Events run every fortnight throughout semester. All are free
-                  for members unless otherwise noted.
+                  {hero.intro}
                 </p>
               </AnimatedSection>
 
@@ -84,13 +81,13 @@ export default function EventsPage() {
                     href="#upcoming"
                     className="btn-accent inline-flex items-center gap-2 px-6 py-3 rounded-xl font-semibold text-sm active:scale-[0.98]"
                   >
-                    Upcoming events <ArrowRightIcon size={15} weight="bold" />
+                    {hero.upcomingButton} <ArrowRightIcon size={15} weight="bold" />
                   </Link>
                   <Link
                     href="#past"
                     className="btn-ghost inline-flex items-center gap-2 px-6 py-3 rounded-xl font-semibold text-sm"
                   >
-                    Past events
+                    {hero.pastButton}
                   </Link>
                 </div>
               </AnimatedSection>
@@ -98,7 +95,7 @@ export default function EventsPage() {
               {/* Stats strip */}
               <AnimatedSection delay={0.26}>
                 <div className="mt-16 flex flex-wrap gap-x-10 gap-y-4">
-                  {stats.map(s => (
+                  {heroStats.map(s => (
                     <div key={s.label}>
                       <p className="text-2xl font-bold tracking-tighter text-primary font-mono">
                         {s.value}
@@ -113,40 +110,16 @@ export default function EventsPage() {
           </div>
         </div>
       </section>
-
-      {/* ── Past Events Carousel ─────────────────────────────────────────────── */}
-      <section id="past" className="py-24 scroll-mt-nav border-t-default bg-overlay-30">
-        <div className="max-w-7xl mx-auto px-6">
-          <AnimatedSection>
-            <div className="flex items-end justify-between gap-4 mb-12">
-              <div>
-                <p className="text-xs font-semibold uppercase tracking-widest mb-3 text-accent">
-                  Hall of fame
-                </p>
-                <h2 className="text-3xl md:text-4xl font-bold tracking-tighter text-primary">
-                  Past Events
-                </h2>
-              </div>
-              <p className="text-sm text-muted hidden md:block max-w-[36ch] text-right">
-                Drag or use the arrows to browse. Click&nbsp;
-                <span className="text-accent">Read more</span> for photos,
-                slides, and recordings.
-              </p>
-            </div>
-          </AnimatedSection>
-
-          <AnimatedSection delay={0.08}>
-            <EventCarousel events={pastEvents} />
-          </AnimatedSection>
-        </div>
-      </section>
-
-      {/* ── Upcoming Events ──────────────────────────────────────────────────── */}
+      
+     {/* ── Upcoming Events ──────────────────────────────────────────────────── */}
       <section id="upcoming" className="py-24 scroll-mt-nav max-w-7xl mx-auto px-6">
         <AnimatedSection>
-          <div className="flex items-center gap-3 mb-12">
-            <span className="bg-accent w-2 h-2 rounded-full animate-pulse" />
-            <h2 className="text-2xl font-bold tracking-tighter text-primary">Upcoming events</h2>
+          <div className="mb-12">
+            <p className="flex items-center gap-2 text-xs font-semibold uppercase tracking-widest mb-3 text-accent">
+              <span className="bg-accent w-2 h-2 rounded-full animate-pulse" />
+              {upcomingSection.label}
+            </p>
+            <h2 className="text-3xl md:text-4xl font-bold tracking-tighter text-primary">{upcomingSection.heading}</h2>
           </div>
         </AnimatedSection>
 
@@ -172,7 +145,7 @@ export default function EventsPage() {
                             <span className="text-xs font-mono font-semibold uppercase tracking-widest opacity-60">
                               {event.category}
                             </span>
-                            <span className="text-[10px] opacity-40">Poster coming soon</span>
+                            <span className="text-[10px] opacity-40">{upcomingSection.posterComingSoon}</span>
                           </div>
                         )}
                       </div>
@@ -182,9 +155,9 @@ export default function EventsPage() {
                         <div className="flex flex-wrap items-center gap-2 mb-3">
                           <CategoryBadge label={event.category} tone={event.categoryTone} />
                           <span className="font-mono text-xs text-muted">{event.date}</span>
-                          <span className="badge badge-tone tone-green">Open</span>
+                          <span className="badge badge-tone tone-green">{upcomingSection.openBadge}</span>
                           {event.isHybrid && (
-                            <span className="badge badge-tone tone-blue">Hybrid</span>
+                            <span className="badge badge-tone tone-blue">{upcomingSection.hybridBadge}</span>
                           )}
                         </div>
 
@@ -199,7 +172,7 @@ export default function EventsPage() {
                           {[
                             { icon: ClockIcon,  text: event.time },
                             { icon: MapPinIcon, text: event.location },
-                            { icon: UsersIcon,  text: `${event.spotsLeft} spots remaining` },
+                            { icon: UsersIcon,  text: `${event.spotsLeft} ${upcomingSection.spotsRemaining}` },
                           ].map(({ icon: Icon, text }) => (
                             <div key={text} className="flex items-center gap-2 text-xs text-muted">
                               <Icon size={12} />{text}
@@ -209,12 +182,12 @@ export default function EventsPage() {
 
                         <div className="mt-auto">
                           <a
-                            href={event.instagramUrl ?? 'https://www.instagram.com/awsunimelb/'}
+                            href={event.instagramUrl ?? club.links.instagram}
                             target="_blank"
                             rel="noopener noreferrer"
                             className="btn-accent inline-flex items-center gap-2 px-5 py-2.5 rounded-xl font-semibold text-sm active:scale-[0.98]"
                           >
-                            View on Instagram <ArrowRightIcon size={14} weight="bold" />
+                            {upcomingSection.instagramButton} <ArrowRightIcon size={14} weight="bold" />
                           </a>
                         </div>
                       </div>
@@ -227,43 +200,67 @@ export default function EventsPage() {
         ) : (
           <UpcomingEmptyState />
         )}
+      </section>                
+
+      {/* ── Past Events Carousel ─────────────────────────────────────────────── */}
+      <section id="past" className="py-24 scroll-mt-nav border-t-default bg-overlay-30">
+        <div className="max-w-7xl mx-auto px-6">
+          <AnimatedSection>
+            <div className="flex items-end justify-between gap-4 mb-12">
+              <div>
+                <p className="text-xs font-semibold uppercase tracking-widest mb-3 text-accent">
+                  {pastSection.label}
+                </p>
+                <h2 className="text-3xl md:text-4xl font-bold tracking-tighter text-primary">
+                  {pastSection.heading}
+                </h2>
+              </div>
+              <p className="text-sm text-muted hidden md:block max-w-[36ch] text-right">
+                <HighlightedText text={pastSection.hint} />
+              </p>
+            </div>
+          </AnimatedSection>
+
+          <AnimatedSection delay={0.08}>
+            <EventCarousel events={pastEvents} />
+          </AnimatedSection>
+        </div>
       </section>
 
+      
+
       {/* ── Register CTA ─────────────────────────────────────────────────────── */}
-      <section className="py-24 border-t-default bg-overlay-30">
+      <section className="py-24 border-t-default">
         <div className="max-w-7xl mx-auto px-6">
           <AnimatedSection>
             <div className="register-cta-card relative overflow-hidden rounded-2xl p-10 md:p-14">
               <div className="cta-banner-orb absolute top-0 right-0 w-96 h-96 rounded-full pointer-events-none" />
               <div className="relative z-10 max-w-2xl">
                 <p className="text-xs font-semibold uppercase tracking-widest mb-4 text-accent">
-                  Membership
+                  {membershipBanner.label}
                 </p>
                 <h2 className="text-3xl md:text-4xl font-bold tracking-tighter mb-4 text-primary">
-                  Join the club,<br />
-                  <span className="text-muted">stay in the loop.</span>
+                  {membershipBanner.heading[0]}<br />
+                  <span className="text-muted">{membershipBanner.heading[1]}</span>
                 </h2>
                 <p className="text-sm leading-relaxed text-secondary mb-8 max-w-[52ch]">
-                  Members get notified whenever we run a workshop, receive exam
-                  vouchers to help them sit and pass their AWS certification
-                  exams, and get invited to our networking events. Joining is
-                  free for all University of Melbourne students.
+                  {membershipBanner.text}
                 </p>
                 <div className="flex flex-wrap gap-3 items-center">
                   <Link
-                    href={UMSU_JOIN_URL} target="_blank" rel="noopener noreferrer"
+                    href={club.links.join} target="_blank" rel="noopener noreferrer"
                     className="btn-accent inline-flex items-center gap-2 px-6 py-3 rounded-xl font-semibold text-sm active:scale-[0.98]"
                   >
-                    Join Now <ArrowRightIcon size={15} weight="bold" />
+                    {membershipBanner.joinButton} <ArrowRightIcon size={15} weight="bold" />
                   </Link>
-                  <span className="text-xs text-muted">Free for all UniMelb students</span>
+                  <span className="text-xs text-muted">{membershipBanner.note}</span>
                 </div>
               </div>
             </div>
           </AnimatedSection>
         </div>
       </section>
-        
+
     </>
   )
 }

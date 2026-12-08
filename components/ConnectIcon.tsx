@@ -2,7 +2,7 @@
 // Simple stroke icons so you don't need an icon library.
 // Swap for lucide-react or brand icons later if you like.
 import type { ReactNode } from "react";
-import type { ConnectPlatform } from "@/types/connect.ts";
+import type { ConnectPlatform } from "@/types/connect";
 
 const paths: Record<ConnectPlatform, ReactNode> = {
   instagram: (

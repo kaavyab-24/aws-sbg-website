@@ -1,20 +1,9 @@
 'use client'
 import { useEffect, useRef, useState } from 'react'
 import { CaretLeftIcon, CaretRightIcon } from '@phosphor-icons/react/dist/ssr'
+import { videoClips as clips } from '@/content/home'
 
-type Clip = { src: string; event: string; caption: string }
-
-// Short muted loops in /public/home-reel (480×640, ~8s each)
-const clips: Clip[] = [
-  { src: 'cloud-to-career-stage',      event: 'Cloud to Career',     caption: 'Opening the night' },
-  { src: 'cloud-to-career-panel',      event: 'Cloud to Career',     caption: 'Industry panel' },
-  { src: 'cloud-to-career-case-comp',  event: 'Cloud to Career',     caption: 'Live case competition' },
-  { src: 'cloud-to-career-poster',     event: 'Cloud to Career',     caption: 'Behind the scenes' },
-  { src: 'builders-summit-team',       event: 'AWS Builders Summit', caption: 'The team' },
-  { src: 'builders-summit-showcase',   event: 'AWS Builders Summit', caption: 'Builder showcase' },
-  { src: 'builders-summit-room',       event: 'AWS Builders Summit', caption: 'A full room' },
-  { src: 'builders-summit-networking', event: 'AWS Builders Summit', caption: 'Networking' },
-]
+// The list of clips lives in content/home.ts (videoClips).
 
 export default function HomeVideoCarousel() {
   const trackRef = useRef<HTMLDivElement>(null)
@@ -70,11 +59,11 @@ export default function HomeVideoCarousel() {
       {/* Track */}
       <div ref={trackRef} onScroll={handleScroll} className="event-carousel-track">
         {clips.map(clip => (
-          <figure key={clip.src} className="video-carousel-card">
+          <figure key={clip.file} className="video-carousel-card">
             <video
               className="absolute inset-0 w-full h-full object-cover"
-              src={`/home-reel/${clip.src}.mp4`}
-              poster={`/home-reel/${clip.src}.jpg`}
+              src={`/home-reel/${clip.file}.mp4`}
+              poster={`/home-reel/${clip.file}.jpg`}
               muted
               loop
               playsInline

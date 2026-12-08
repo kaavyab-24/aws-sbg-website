@@ -1,17 +1,18 @@
 import AnimatedSection from "@/components/AnimatedSection";
 import LeadershipCard from "@/components/LeadershipCard";
 import MemberRow from "@/components/MemberRow";
-import teamDataJson from "@/data/team.json";
+import teamDataJson from "@/content/team-members.json";
+import { club } from "@/content/club";
+import { hero, executiveSection, departmentsSection, joinBanner } from "@/content/team";
 import type {
   TeamData,
   TeamCommitteeMember,
   TeamMember,
 } from "@/types/team";
 
+// The text on this page lives in content/team.ts,
+// and the people in content/team-members.json.
 const teamData = teamDataJson as TeamData;
-
-// TODO: point this at your sign-up form / Discord / Linktree
-const JOIN_URL = "#";
 
 // =====================================================
 // TEAM DATA RESOLUTION
@@ -53,16 +54,9 @@ const subcommittees = teamData.subcommittees.map((group) => ({
 
 const stagger = (index: number) => Math.min(index * 0.06, 0.3);
 
-const joinBenefits = [
-  "Open to all UniMelb students",
-  "No prior experience required",
-  "Committee training provided",
-  "Direct industry exposure",
-];
-
 export default function TeamPage() {
   return (
-    <main className="overflow-hidden">
+    <div className="overflow-hidden">
       {/* =====================================================
           HERO (compact)
       ===================================================== */}
@@ -76,17 +70,16 @@ export default function TeamPage() {
         <div className="relative mx-auto w-full max-w-7xl px-6">
           <AnimatedSection>
             <p className="mb-5 text-xs font-semibold uppercase tracking-[0.22em] text-accent">
-              AWS Cloud Club / University of Melbourne
+              {hero.label}
             </p>
 
             <h1 className="max-w-3xl text-4xl font-bold leading-[1.02] tracking-[-0.05em] text-primary sm:text-5xl md:text-6xl">
-              The people{" "}
-              <span className="text-muted">behind the possibilities.</span>
+              {hero.heading}{" "}
+              <span className="text-muted">{hero.headingFaded}</span>
             </h1>
 
             <p className="mt-5 max-w-xl text-sm leading-7 text-secondary md:text-base">
-              Meet the students shaping Melbourne&apos;s AWS learning
-              community.
+              {hero.intro}
             </p>
           </AnimatedSection>
         </div>
@@ -101,12 +94,14 @@ export default function TeamPage() {
       >
         <AnimatedSection>
           <div className="mb-8 flex flex-col justify-between gap-3 md:flex-row md:items-end">
-            <h2 className="text-2xl font-bold tracking-[-0.03em] text-primary md:text-3xl">
-              Executive committee
-            </h2>
-            <p className="max-w-md text-sm leading-6 text-secondary">
-              Guiding the club&apos;s direction and creating opportunities
-              for the wider community.
+            <div>
+              <p className="text-xs font-semibold uppercase tracking-widest mb-3 text-accent">{executiveSection.label}</p>
+              <h2 className="text-3xl md:text-4xl font-bold tracking-tighter text-primary">
+                {executiveSection.heading}
+              </h2>
+            </div>
+            <p className="text-sm leading-6 text-secondary md:whitespace-nowrap md:text-right">
+              {executiveSection.description}
             </p>
           </div>
         </AnimatedSection>
@@ -140,9 +135,12 @@ export default function TeamPage() {
       <section className="border-t border-white/[0.08]">
         <div className="mx-auto max-w-7xl px-6 py-12 md:py-16">
           <AnimatedSection>
-            <h2 className="mb-8 text-2xl font-bold tracking-[-0.03em] text-primary md:text-3xl">
-              Departments
-            </h2>
+            <div className="mb-8">
+              <p className="text-xs font-semibold uppercase tracking-widest mb-3 text-accent">{departmentsSection.label}</p>
+              <h2 className="text-3xl md:text-4xl font-bold tracking-tighter text-primary">
+                {departmentsSection.heading}
+              </h2>
+            </div>
           </AnimatedSection>
 
           <div className="divide-y divide-white/[0.08]">
@@ -171,7 +169,7 @@ export default function TeamPage() {
                       ))
                     ) : (
                       <p className="text-sm text-muted">
-                        Members will be announced soon.
+                        {departmentsSection.emptyDepartment}
                       </p>
                     )}
                   </div>
@@ -190,16 +188,16 @@ export default function TeamPage() {
           <AnimatedSection>
             <div className="flex flex-col gap-8 rounded-3xl border border-white/[0.12] bg-[color:var(--color-glass)] px-7 py-8 md:flex-row md:items-center md:justify-between md:px-10">
               <div className="max-w-xl">
-                <h2 className="text-2xl font-bold tracking-[-0.03em] text-primary md:text-3xl">
-                  Your ideas belong here.
+                <p className="text-xs font-semibold uppercase tracking-widest mb-3 text-accent">{joinBanner.label}</p>
+                <h2 className="text-3xl md:text-4xl font-bold tracking-tighter text-primary">
+                  {joinBanner.heading}
                 </h2>
                 <p className="mt-3 text-sm leading-6 text-secondary">
-                  Bring your curiosity, develop your skills and help shape
-                  the future of the AWS Cloud Club.
+                  {joinBanner.text}
                 </p>
 
                 <ul className="mt-5 flex flex-wrap gap-x-6 gap-y-2">
-                  {joinBenefits.map((benefit) => (
+                  {joinBanner.benefits.map((benefit) => (
                     <li
                       key={benefit}
                       className="flex items-center gap-2 text-xs text-secondary"
@@ -215,15 +213,17 @@ export default function TeamPage() {
               </div>
 
               <a
-                href={JOIN_URL}
+                href={club.links.join}
+                target="_blank"
+                rel="noopener noreferrer"
                 className="inline-flex w-fit shrink-0 items-center rounded-full bg-accent px-7 py-3.5 text-sm font-semibold text-[color:var(--color-on-accent)] transition-opacity hover:opacity-90"
               >
-                Join the club
+                {joinBanner.button}
               </a>
             </div>
           </AnimatedSection>
         </div>
       </section>
-    </main>
+    </div>
   );
 }

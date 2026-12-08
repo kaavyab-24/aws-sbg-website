@@ -1,21 +1,11 @@
 // components/UpcomingEmptyState.tsx
 import { ClockIcon, ArrowRightIcon } from '@phosphor-icons/react/dist/ssr'
 import AnimatedSection from '@/components/AnimatedSection'
+import { club } from '@/content/club'
+import { noUpcomingEvents } from '@/content/events'
 
-const quips = [
-  {
-    title: "The next one's still in the oven.",
-    body: "We're cooking up the next event. Nothing on the calendar yet, but it won't be long.",
-  },
-  {
-    title: 'Plot twist: we are planning something big.',
-    body: 'No events are scheduled right now. Follow along and be first to hear when the next one drops.',
-  },
-  {
-    title: 'Hold tight, something good is brewing.',
-    body: 'Our committee is hard at work on the next event. Check back soon.',
-  },
-]
+// The messages and button text live in content/events.ts (noUpcomingEvents).
+const quips = noUpcomingEvents.messages
 
 // Same quip all day (no flicker on refresh), a different one each day.
 function quipForToday() {
@@ -42,18 +32,18 @@ export default function UpcomingEmptyState() {
 
         <div className="flex flex-wrap items-center justify-center gap-3">
           <a
-            href="https://www.instagram.com/awsunimelb/"
+            href={club.links.instagram}
             target="_blank"
             rel="noopener noreferrer"
             className="btn-accent inline-flex items-center gap-2 rounded-xl px-6 py-3 text-sm font-semibold active:scale-[0.98]"
           >
-            Follow us on Instagram <ArrowRightIcon size={15} weight="bold" />
+            {noUpcomingEvents.instagramButton} <ArrowRightIcon size={15} weight="bold" />
           </a>
           <a
             href="#past"
             className="btn-ghost inline-flex items-center gap-2 rounded-xl px-6 py-3 text-sm font-semibold"
           >
-            Browse past events
+            {noUpcomingEvents.pastEventsButton}
           </a>
         </div>
       </div>

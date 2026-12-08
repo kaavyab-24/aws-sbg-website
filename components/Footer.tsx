@@ -1,5 +1,9 @@
 import Link from 'next/link'
-import { UMSU_JOIN_URL } from '@/lib/links'
+import { Fragment } from 'react'
+import { club, copyright, emailLink, siteDescription } from '@/content/club'
+import { footerNavigation, footerResources, footerContactHeading } from '@/content/navigation'
+
+// Footer text lives in content/club.ts; footer links in content/navigation.ts.
 import { CloudLightning } from '@phosphor-icons/react/dist/ssr'
 
 export default function Footer() {
@@ -17,16 +21,19 @@ export default function Footer() {
                 <CloudLightning size={18} weight="duotone" className="text-accent" />
               </div>
               <span className="font-semibold text-sm tracking-tight text-primary">
-                AWS Cloud Club
+                {club.name}
               </span>
             </Link>
             <p className="text-sm leading-relaxed max-w-[30ch] text-muted">
-              The official AWS Cloud Club at the University of Melbourne.
-              Building the next generation of cloud engineers.
+              {siteDescription}
             </p>
             <p className="mt-6 text-xs leading-relaxed text-muted">
-              Affiliated with the University of Melbourne Student Union.
-              <br />AWS Cloud Club Partner Program.
+              {club.affiliation.map((line, i) => (
+                <Fragment key={line}>
+                  {i > 0 && <br />}
+                  {line}
+                </Fragment>
+              ))}
             </p>
           </div>
 
@@ -35,14 +42,10 @@ export default function Footer() {
           {/* Navigation */}
           <div className="md:col-span-2">
             <p className="text-xs font-semibold uppercase tracking-widest mb-4 text-muted">
-              Navigation
+              {footerNavigation.heading}
             </p>
             <ul className="flex flex-col gap-3">
-              {[
-                { href: '/',       label: 'Home'   },
-                { href: '/team',   label: 'Team'   },
-                { href: '/events', label: 'Events' },
-              ].map(link => (
+              {footerNavigation.links.map(link => (
                 <li key={link.href}>
                   <Link href={link.href} className="footer-link text-sm">
                     {link.label}
@@ -50,8 +53,8 @@ export default function Footer() {
                 </li>
               ))}
               <li>
-                <a href={UMSU_JOIN_URL} target="_blank" rel="noopener noreferrer" className="footer-link text-sm">
-                  Join
+                <a href={club.links.join} target="_blank" rel="noopener noreferrer" className="footer-link text-sm">
+                  {footerNavigation.joinLabel}
                 </a>
               </li>
             </ul>
@@ -60,15 +63,10 @@ export default function Footer() {
           {/* Resources */}
           <div className="md:col-span-2">
             <p className="text-xs font-semibold uppercase tracking-widest mb-4 text-muted">
-              Resources
+              {footerResources.heading}
             </p>
             <ul className="flex flex-col gap-3">
-              {[
-                { href: 'https://aws.amazon.com',               label: 'AWS Console'    },
-                { href: 'https://aws.amazon.com/certification',  label: 'Certifications' },
-                { href: 'https://aws.amazon.com/free',           label: 'Free Tier'      },
-                { href: 'https://docs.aws.amazon.com',           label: 'Documentation'  },
-              ].map(link => (
+              {footerResources.links.map(link => (
                 <li key={link.label}>
                   <a href={link.href} target="_blank" rel="noopener noreferrer" className="footer-link text-sm">
                     {link.label}
@@ -81,18 +79,21 @@ export default function Footer() {
           {/* Contact */}
           <div className="col-span-2 md:col-span-2">
             <p className="text-xs font-semibold uppercase tracking-widest mb-4 text-muted">
-              Contact
+              {footerContactHeading}
             </p>
             <ul className="flex flex-col gap-3">
               <li>
-                <a href="mailto:club@awsunimelb.com" className="footer-link text-sm">
-                  club@awsunimelb.com
+                <a href={emailLink} className="footer-link text-sm">
+                  {club.email}
                 </a>
               </li>
               <li className="text-sm text-muted">
-                Engineering Building<br />
-                University of Melbourne<br />
-                Parkville VIC 3010
+                {club.address.map((line, i) => (
+                  <Fragment key={line}>
+                    {i > 0 && <br />}
+                    {line}
+                  </Fragment>
+                ))}
               </li>
             </ul>
           </div>
@@ -101,10 +102,10 @@ export default function Footer() {
         {/* Bottom bar */}
         <div className="mt-10 md:mt-16 pt-6 md:pt-8 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 border-top-faint">
           <p className="text-xs text-muted">
-            &copy; 2025 AWS Cloud Club — University of Melbourne. All rights reserved.
+            &copy; {copyright}
           </p>
           <p className="text-xs text-muted">
-            Not affiliated with Amazon Web Services, Inc.
+            {club.disclaimer}
           </p>
         </div>
       </div>

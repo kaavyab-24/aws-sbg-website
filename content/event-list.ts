@@ -1,39 +1,21 @@
-export interface DocLink {
-  label: string
-  url: string
-}
+// ─────────────────────────────────────────────────────────────────────────────
+// EVENT LIST
+// Every event the website shows.
+//
+// • upcomingEvents → the cards in "Upcoming events" on /events. An event hides
+//   itself automatically the day after its date, so you never need to delete
+//   one; just move it into pastEvents when you have photos and a recap.
+//   Write dates like 'May 6, 2026' (or '6 May 2026' or '2026-05-06').
+//
+// • pastEvents → the "Past Events" carousel, and each one gets its own recap
+//   page at /events/<id>. The `id` becomes the web address, so use lowercase
+//   words joined by dashes and never reuse one.
+//
+// `categoryTone` sets the badge colour: purple, blue, green, teal, red, amber,
+// pink or orange. Photos and posters go in /public/events/.
+// ─────────────────────────────────────────────────────────────────────────────
 
-export interface PastEvent {
-  id: string
-  title: string
-  date: string
-  location: string
-  category: string
-  categoryTone: string
-  description: string
-  attendees?: number
-  highlight: string
-  photos: string[]
-  docLinks?: DocLink[]
-  youtubeUrl?: string
-}
-
-export interface UpcomingEvent {
-  id: string
-  title: string
-  date: string
-  time: string
-  location: string
-  category: string
-  categoryTone: string
-  description: string
-  spotsLeft: number
-  posterUrl?: string
-  rsvpUrl?: string
-  instagramUrl?: string
-  isHybrid?: boolean
-  zoomUrl?: string
-}
+import type { PastEvent, UpcomingEvent } from '@/types/events'
 
 export const pastEvents: PastEvent[] = [
   {

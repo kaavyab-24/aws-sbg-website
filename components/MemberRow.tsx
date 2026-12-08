@@ -44,10 +44,10 @@ export default function MemberRow({ member }: { member: TeamMember }) {
 
       {/* Details */}
       <div className="min-w-0 flex-1 p-5">
-        <p className="truncate text-base font-semibold text-primary">
+        <p className="text-base font-semibold text-primary">
           {member.name}
         </p>
-        <p className="truncate text-[11px] font-semibold uppercase tracking-[0.12em] text-accent">
+        <p className="text-[11px] font-semibold uppercase tracking-[0.12em] text-accent">
           {member.role}
         </p>
 

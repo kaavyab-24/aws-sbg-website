@@ -472,8 +472,12 @@ body {
 }
 
 .hero-visual-shell {
-  height: 55vw;
+  /* Capped at the 1400px max width so the globe stops growing on very wide screens. */
+  height: min(55vw, 770px);
   margin-top: 5vw;
+  /* The 3D scene leaves empty space under the globe; this pulls the heading up into it.
+     Checked at 375px, 1280px, 1600px and 1920px wide. */
+  margin-bottom: calc(-24px - min(4.2vw, 59px));
 }
 
 .pulse-ring-border {
@@ -949,4 +953,11 @@ body {
     width: min(500px, calc(100vw - 48px));
     height: min(500px, calc(100vw - 48px));
   }
+}
+
+.text-gradient-accent {
+  background: linear-gradient(90deg, var(--color-accent-secondary), var(--color-accent-primary));
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
 }

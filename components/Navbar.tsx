@@ -2,16 +2,13 @@
 
 import { useState, useEffect, Fragment } from 'react'
 import Link from 'next/link'
-import { UMSU_JOIN_URL } from '@/lib/links'
+import { club } from '@/content/club'
+import { navbarLinks as navLinks, navbarJoinLabel } from '@/content/navigation'
 import { usePathname } from 'next/navigation'
 import { motion, AnimatePresence } from 'framer-motion'
 import { List, X } from '@phosphor-icons/react'
 
-const navLinks = [
-  { href: '/team', label: 'Team' },
-  { href: '/events', label: 'Events' },
-  {href: '/connect',label:'Connect'}
-]
+// Menu links and the club name/logo live in content/navigation.ts and content/club.ts.
 
 export default function Navbar() {
   const [scrolled, setScrolled] = useState(false)
@@ -36,9 +33,12 @@ export default function Navbar() {
     return () => window.removeEventListener('scroll', handler)
   }, [])
 
-  useEffect(() => {
+  // Close the phone menu whenever the page changes.
+  const [lastPath, setLastPath] = useState(pathname)
+  if (pathname !== lastPath) {
+    setLastPath(pathname)
     setMobileOpen(false)
-  }, [pathname])
+  }
 
   const isCompact = scrolled && !expanded
 
@@ -48,7 +48,7 @@ export default function Navbar() {
         initial={false}
         animate={{
           width: isCompact
-            ? 160
+            ? 200
             : 'min(1100px, calc(100vw - 32px))',
           height: isCompact ? 40 : 68,
         }}
@@ -97,8 +97,8 @@ export default function Navbar() {
                 <div className="w-10 h-10 rounded-full overflow-hidden shrink-0 bg-white/10 ring-1 ring-white/10 transition-transform duration-300 group-hover:scale-105">
                   {/* eslint-disable-next-line @next/next/no-img-element */}
                   <img
-                    src="/club-logo.gif"
-                    alt="AWS Cloud Club logo"
+                    src={club.logo}
+                    alt={`${club.name} logo`}
                     width={40}
                     height={40}
                     className="w-full h-full object-cover"
@@ -106,9 +106,9 @@ export default function Navbar() {
                 </div>
 
                 <span className="font-semibold text-sm sm:text-[15px] tracking-tight text-primary whitespace-nowrap">
-                  AWS Student Builder Group
+                  {club.name}
                   <span className="font-normal ml-1.5 hidden sm:inline text-xs text-muted">
-                    UniMelb
+                    {club.universityShort}
                   </span>
                 </span>
               </Link>
@@ -143,7 +143,7 @@ export default function Navbar() {
               {/* Desktop CTA */}
               <div className="hidden md:flex justify-self-end">
                 <Link
-                  href={UMSU_JOIN_URL}
+                  href={club.links.join}
                   target="_blank"
                   rel="noopener noreferrer"
                   className="
@@ -158,7 +158,7 @@ export default function Navbar() {
                     transition-all duration-300
                   "
                 >
-                  Join the Club
+                  {navbarJoinLabel}
                 </Link>
               </div>
 
@@ -183,7 +183,7 @@ export default function Navbar() {
               key="compact"
               initial={{ opacity: 0, scale: 0.85 }}
               animate={{ opacity: 1, scale: 1 }}
-              exit={{ opacity: 0, scale: 0.85 }}
+              exit={{ opacity: 0, scale: 0.85}}
               transition={{ duration: 0.18 }}
               onClick={() => setExpanded(true)}
               className="absolute inset-0 w-full flex items-center justify-center gap-2 text-primary"
@@ -192,7 +192,7 @@ export default function Navbar() {
               <div className="w-7 h-7 rounded-full overflow-hidden bg-white/10">
                 {/* eslint-disable-next-line @next/next/no-img-element */}
                 <img
-                  src="/club-logo.gif"
+                  src={club.logo}
                   alt=""
                   width={28}
                   height={28}
@@ -201,7 +201,7 @@ export default function Navbar() {
               </div>
 
               <span className="text-xs font-medium tracking-tight whitespace-nowrap">
-                AWS Cloud Club
+                {club.name}
               </span>
             </motion.button>
           )}
@@ -246,7 +246,7 @@ export default function Navbar() {
             ))}
 
             <Link
-              href={UMSU_JOIN_URL}
+              href={club.links.join}
               target="_blank"
               rel="noopener noreferrer"
               onClick={() => setMobileOpen(false)}
@@ -256,7 +256,7 @@ export default function Navbar() {
                 bg-gradient-to-r from-[color:var(--color-accent-primary)] to-[color:var(--color-accent-secondary)]
               "
             >
-              Join the Club
+              {navbarJoinLabel}
             </Link>
           </motion.div>
         )}

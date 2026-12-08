@@ -1,6 +1,6 @@
 // app/events/upcoming.ts
 // Hides upcoming events whose date has passed and sorts the rest soonest-first.
-import type { UpcomingEvent } from './data'
+import type { UpcomingEvent } from '@/types/events'
 
 const MONTHS = [
   'january', 'february', 'march', 'april', 'may', 'june',

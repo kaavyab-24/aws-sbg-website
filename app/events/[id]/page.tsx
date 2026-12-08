@@ -1,9 +1,13 @@
 import Link from 'next/link'
-import { UMSU_JOIN_URL } from '@/lib/links'
 import { notFound } from 'next/navigation'
 import { CalendarBlankIcon, MapPinIcon, UsersIcon, ArrowLeftIcon, ArrowRightIcon, YoutubeLogoIcon, FileDocIcon } from '@phosphor-icons/react/dist/ssr'
 import AnimatedSection from '@/components/AnimatedSection'
-import { pastEvents } from '@/app/events/data'
+import { club } from '@/content/club'
+import { pastEvents } from '@/content/event-list'
+import { recapPage } from '@/content/events'
+
+// The text on this page lives in content/events.ts (recapPage),
+// and each event's details in content/event-list.ts.
 
 function CategoryBadge({ label, tone }: { label: string; tone: string }) {
   return <span className={`badge badge-tone tone-${tone}`}>{label}</span>
@@ -35,7 +39,7 @@ export default async function EventDetailPage(props: PageProps<'/events/[id]'>) 
               href="/events#past"
               className="inline-flex items-center gap-2 text-xs text-muted mb-8 event-back-link"
             >
-              <ArrowLeftIcon size={13} weight="bold" /> Back to Events
+              <ArrowLeftIcon size={13} weight="bold" /> {recapPage.backLink}
             </Link>
           </AnimatedSection>
 
@@ -62,7 +66,7 @@ export default async function EventDetailPage(props: PageProps<'/events/[id]'>) 
               </div>
               {event.attendees && (
                 <div className="flex items-center gap-2 text-sm text-muted">
-                  <UsersIcon size={14} />{event.attendees} attended
+                  <UsersIcon size={14} />{event.attendees} {recapPage.attended}
                 </div>
               )}
             </div>
@@ -75,7 +79,7 @@ export default async function EventDetailPage(props: PageProps<'/events/[id]'>) 
         <section className="py-20 max-w-7xl mx-auto px-6">
           <AnimatedSection>
             <p className="text-xs font-semibold uppercase tracking-widest mb-8 text-accent">
-              Gallery{photoCount > 1 && <span className="ml-2 font-normal normal-case text-muted">— scroll to see all</span>}
+              {recapPage.galleryHeading}{photoCount > 1 && <span className="ml-2 font-normal normal-case text-muted">{recapPage.galleryScrollHint}</span>}
             </p>
           </AnimatedSection>
 
@@ -96,7 +100,7 @@ export default async function EventDetailPage(props: PageProps<'/events/[id]'>) 
       <section className="py-4 pb-20 max-w-7xl mx-auto px-6">
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-12">
           <AnimatedSection direction="left" className="lg:col-span-7">
-            <p className="text-xs font-semibold uppercase tracking-widest mb-6 text-accent">About this event</p>
+            <p className="text-xs font-semibold uppercase tracking-widest mb-6 text-accent">{recapPage.aboutHeading}</p>
             <p className="text-base leading-relaxed text-secondary">
               {event.description}
             </p>
@@ -104,7 +108,7 @@ export default async function EventDetailPage(props: PageProps<'/events/[id]'>) 
 
           <AnimatedSection direction="right" delay={0.08} className="lg:col-span-5">
             <div className="p-7 rounded-2xl bg-card border-default">
-              <p className="text-xs font-semibold uppercase tracking-widest mb-5 text-accent">Key highlight</p>
+              <p className="text-xs font-semibold uppercase tracking-widest mb-5 text-accent">{recapPage.highlightHeading}</p>
               <p className="text-sm leading-relaxed text-secondary italic">
                 &ldquo;{event.highlight}&rdquo;
               </p>
@@ -118,7 +122,7 @@ export default async function EventDetailPage(props: PageProps<'/events/[id]'>) 
         <section className="py-20 border-t-default bg-overlay-30">
           <div className="max-w-7xl mx-auto px-6">
             <AnimatedSection>
-              <p className="text-xs font-semibold uppercase tracking-widest mb-10 text-accent">Resources</p>
+              <p className="text-xs font-semibold uppercase tracking-widest mb-10 text-accent">{recapPage.resourcesHeading}</p>
             </AnimatedSection>
 
             <div className="flex flex-wrap gap-3">
@@ -131,7 +135,7 @@ export default async function EventDetailPage(props: PageProps<'/events/[id]'>) 
                     className="event-resource-link event-resource-youtube"
                   >
                     <YoutubeLogoIcon size={18} weight="duotone" />
-                    Watch recording
+                    {recapPage.watchRecording}
                     <ArrowRightIcon size={13} weight="bold" className="ml-auto" />
                   </a>
                 </AnimatedSection>
@@ -161,15 +165,15 @@ export default async function EventDetailPage(props: PageProps<'/events/[id]'>) 
         <AnimatedSection>
           <div className="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-6 p-8 rounded-2xl border-default">
             <div>
-              <h3 className="text-xl font-semibold tracking-tight mb-1 text-primary">See more events</h3>
-              <p className="text-sm text-muted">Browse past events and upcoming sessions.</p>
+              <h3 className="text-xl font-semibold tracking-tight mb-1 text-primary">{recapPage.moreEventsHeading}</h3>
+              <p className="text-sm text-muted">{recapPage.moreEventsText}</p>
             </div>
             <div className="flex gap-3 shrink-0">
               <Link href="/events#past" className="btn-ghost inline-flex items-center gap-2 px-5 py-2.5 rounded-xl font-semibold text-sm">
-                <ArrowLeftIcon size={14} weight="bold" /> All Events
+                <ArrowLeftIcon size={14} weight="bold" /> {recapPage.allEventsButton}
               </Link>
-              <Link href={UMSU_JOIN_URL} target="_blank" rel="noopener noreferrer" className="btn-accent inline-flex items-center gap-2 px-5 py-2.5 rounded-xl font-semibold text-sm active:scale-[0.98]">
-                Join the club <ArrowRightIcon size={14} weight="bold" />
+              <Link href={club.links.join} target="_blank" rel="noopener noreferrer" className="btn-accent inline-flex items-center gap-2 px-5 py-2.5 rounded-xl font-semibold text-sm active:scale-[0.98]">
+                {recapPage.joinButton} <ArrowRightIcon size={14} weight="bold" />
               </Link>
             </div>
           </div>
