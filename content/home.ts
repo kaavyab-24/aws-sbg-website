@@ -87,36 +87,28 @@ export const whyJoin = {
   label: 'Why join',
   /** Two lines. *Starred* words are shown in the accent colour. */
   heading: ['From first *certification*', 'to first cloud *job.*'],
-  /**
-   * `icon` can be: 'certificate', 'labs', 'people' or 'handshake'.
-   * (To add another icon, see the `featureIcons` list at the top of app/page.tsx.)
-   */
   cards: [
     {
-      icon: 'certificate',
       title: 'Cloud Certification Tracks',
       description:
         'Structured learning paths from Cloud Practitioner through to Specialty exams. Study groups, mock exams, and peer mentoring from certified members.',
     },
     {
-      icon: 'labs',
       title: 'Hands-On Labs',
       description:
         'Real AWS environments. Build serverless APIs, containerised workloads, and ML pipelines — not just theory.',
     },
     {
-      icon: 'people',
       title: 'Industry Connections',
       description:
         'Hear from engineers at companies like Atlassian, Canva, REA Group, and Seek through speaker nights and mentorship programmes.',
     },
     {
-      icon: 'handshake',
       title: 'Community Network',
       description: `A ${club.stats.members}+ member community spanning Computer Science, Engineering, IT, and Commerce. Your future colleagues are already here.`,
     },
   ],
-} as const
+}
 
 // ── 5. Numbers strip (the values come from content/club.ts) ──────────────────
 export const statsStrip = [

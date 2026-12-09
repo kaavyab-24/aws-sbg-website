@@ -3,8 +3,7 @@ import { Fragment } from 'react'
 import { club, copyright, emailLink, siteDescription } from '@/content/club'
 import { footerNavigation, footerResources, footerContactHeading } from '@/content/navigation'
 
-// Footer text lives in content/club.ts; footer links in content/navigation.ts.
-import { CloudLightning } from '@phosphor-icons/react/dist/ssr'
+
 
 export default function Footer() {
   return (
@@ -15,11 +14,16 @@ export default function Footer() {
           {/* Brand */}
           <div className="col-span-2 md:col-span-4">
             <Link href="/" className="flex items-center gap-2.5 mb-4 w-fit">
-              <div
-                className="chip w-8 h-8 rounded-lg flex items-center justify-center"
-              >
-                <CloudLightning size={18} weight="duotone" className="text-accent" />
-              </div>
+              <div className="w-8 h-8 rounded-full overflow-hidden bg-white/10 shrink-0">
+                  {/* eslint-disable-next-line @next/next/no-img-element */}
+                  <img
+                    src={club.logo}
+                    alt={`${club.name} logo`}
+                    width={32}
+                    height={32}
+                    className="w-full h-full object-cover"
+                  />
+                </div>
               <span className="font-semibold text-sm tracking-tight text-primary">
                 {club.name}
               </span>

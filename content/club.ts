@@ -19,7 +19,7 @@ export const club = {
   logo: '/club-logo.gif',
 
   // ── Contact ──────────────────────────────────────────────────────────────
-  email: 'club@awsunimelb.com',
+  email: 'awscloudclubunimelb@gmail.com',
   /** Each item is one line of the address in the footer. */
   address: ['Engineering Building', 'University of Melbourne', 'Parkville VIC 3010'],
 
@@ -31,7 +31,7 @@ export const club = {
     youtube: 'https://www.youtube.com/@AWS-Unimelb',
     linktree: 'https://linktr.ee/awscloudclubunimelb',
     /** Replace with the real invite link when the server is ready. */
-    discord: 'https:placeholder.com',
+    discord: 'https://discord.gg/w5StxFZ3qz',
   },
 
   // ── Numbers ──────────────────────────────────────────────────────────────

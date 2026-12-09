@@ -45,7 +45,7 @@
   --color-border-active: color-mix(in srgb, var(--color-accent-primary) 55%, transparent);
 
   /* 3D hero globe (read by HeroVisual.tsx at runtime) */
-  --color-hero-earth-tint: #FFD9A0;
+  --color-hero-earth-tint: #F4E6D2;
   --color-hero-ambient:    #8A5A1A;
   --color-hero-shadow:    rgba(5, 8, 15, 0.9);
   --color-hero-label:     rgba(183, 195, 211, 0.95);
@@ -481,7 +481,7 @@ body {
 }
 
 .pulse-ring-border {
-  border: 1px solid color-mix(in srgb, var(--color-accent-primary) 18%, transparent);
+  border: 1px solid color-mix(in srgb, var(--color-accent-primary) 10%, transparent);
 }
 
 .mascot-shell { will-change: transform; }

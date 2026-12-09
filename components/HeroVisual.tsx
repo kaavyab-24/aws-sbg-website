@@ -116,46 +116,79 @@ function HeroScene() {
     const earthMaterial = new THREE.MeshPhongMaterial({
       map: earthTexture,
       color: new THREE.Color(heroEarthTint),
-      shininess: 12,
-      specular: new THREE.Color(accentPrimary),
+      // Low, neutral shine: an orange highlight here made a bright patch behind the title.
+      shininess: 18,
+      specular: new THREE.Color(0x2a2a2a),
     });
     const earth = new THREE.Mesh(earthGeometry, earthMaterial);
     earth.rotation.x = 0.28;
     scene.add(earth);
 
-    /* Atmosphere — back-side fresnel halo */
-    const atmGeometry = new THREE.SphereGeometry(1.16, 96, 96);
+        /* Atmosphere — a soft halo that glows on the side facing the light.
+       GLOW_STRENGTH (0–1) sets how bright it is. */
+    const GLOW_STRENGTH = 0.6;
+    const atmGeometry = new THREE.SphereGeometry(1.12, 96, 96);
     const atmMaterial = new THREE.ShaderMaterial({
       transparent: true,
       side: THREE.BackSide,
       depthWrite: false,
-      uniforms: { uColor: { value: new THREE.Color(accentSecondary) } },
+      uniforms: {
+        uColor: { value: new THREE.Color(accentSecondary) },
+        uStrength: { value: GLOW_STRENGTH },
+        uLightDir: { value: new THREE.Vector3(1, 0.3, 0.8).normalize() },
+      },
       vertexShader: `
         varying vec3 vNormal;
+        varying vec3 vViewPos;
         void main() {
           vNormal = normalize(normalMatrix * normal);
-          gl_Position = projectionMatrix * modelViewMatrix * vec4(position, 1.0);
+          vec4 viewPos = modelViewMatrix * vec4(position, 1.0);
+          vViewPos = viewPos.xyz;
+          gl_Position = projectionMatrix * viewPos;
         }
       `,
       fragmentShader: `
         varying vec3 vNormal;
+        varying vec3 vViewPos;
         uniform vec3 uColor;
+        uniform float uStrength;
+        uniform vec3 uLightDir;
         void main() {
-          float intensity = pow(0.72 - dot(vNormal, vec3(0.0, 0.0, 1.0)), 2.4);
-          gl_FragColor = vec4(uColor, 1.0) * intensity;
+          vec3 toCamera = normalize(-vViewPos);
+
+          // Brightest where it touches the globe, fading out at the outer edge.
+          float intensity = pow(smoothstep(0.0, 0.5, -dot(vNormal, toCamera)), 1.6);
+
+          // Which way this point of the rim faces on screen.
+          vec3 rim = normalize(vNormal - dot(vNormal, toCamera) * toCamera);
+
+          // Light only the side of the rim facing the sun.
+          vec3 L = normalize(uLightDir);
+          float side = length(L.xy);
+          float facing = side > 0.001 ? dot(rim.xy, L.xy / side) : 1.0;
+          float lit = mix(1.0, smoothstep(-0.3, 0.8, facing), smoothstep(0.1, 0.6, side));
+
+          // When the sun is behind the globe, the whole rim brightens (the "sunrise" moment).
+          float backlit = 1.0 + 0.8 * smoothstep(0.0, 0.8, -L.z);
+
+          float glow = intensity * uStrength * (0.12 + 0.88 * lit) * backlit;
+          gl_FragColor = vec4(uColor, clamp(glow, 0.0, 1.0));
         }
       `,
     });
     const atmosphere = new THREE.Mesh(atmGeometry, atmMaterial);
     scene.add(atmosphere);
-
     /* Lights */
     const ambient = new THREE.AmbientLight(heroAmbient, 0.55);
     const keyLight = new THREE.DirectionalLight(COLOR_WHITE, 1.8);
     keyLight.position.set(5, 2, 4);
-    const rimLight = new THREE.DirectionalLight(accentSecondary, 1.1);
+    const rimLight = new THREE.DirectionalLight(accentSecondary, 0.6);
     rimLight.position.set(-4, -1, -3);
     scene.add(ambient, keyLight, rimLight);
+        /* How fast the sun circles the globe (radians per second; 0.1 ≈ one lap a minute).
+       It stays still for visitors who've turned on "reduce motion". */
+    const SUN_SPEED = window.matchMedia("(prefers-reduced-motion: reduce)").matches ? 0 : 0.1;
+    const SUN_START = 0.9; // starting angle: 0 = in front of the globe, 1.57 = right side
 
     /* Tilted Saturn-ring container — everything in here depth-sorts with the globe */
     const ringGroup = new THREE.Group();
@@ -305,6 +338,9 @@ function HeroScene() {
     const animate = () => {
       const t = (performance.now() - start) / 1000;
       earth.rotation.y = t * 0.13;
+      // Only the glow follows the "sun"; the globe's own lighting stays fixed.
+      const sun = SUN_START + t * SUN_SPEED;
+      atmMaterial.uniforms.uLightDir.value.set(Math.sin(sun) * 5, 1.5, Math.cos(sun) * 5).normalize();
 
       for (const s of satellites) {
         const a = t * s.omega + s.phase;

@@ -24,21 +24,21 @@
       "id": "suri",
       "name": "Suri",
       "role": "Chief Technical Officer",
-      "bio": "Software Engineering student specialising in distributed systems. AWS Developer Associate certified. Building developer tooling at a Melbourne startup.",
-      "certifications": ["CCP"],
+      "bio": "Master of IT student specialising in AI, with industry experience in AWS machine learning and cloud solutions. Leads the club's tech and digital infrastructure.",
+      "certifications": [""],
       "initials": "SS",
       "rgb": "16,185,129",
-      "image": "/team-pics/Suri.jpeg"
+      "image": "/team-pics/Suri1.jpeg"
     },
     {
       "id": "sabi",
       "name": "Sabi",
       "role": "Secretary",
-      "bio": "TBD",
+      "bio": "Third-year Computing and Software Systems student with skills in Python, Java and AWS fundamentals. As Secretary, runs meetings, documentation and club communications.",
       "certifications": ["TBD"],
       "initials": "SS",
       "rgb": "16,185,129",
-      "image": "/team-pics/Placeholder.PNG"
+      "image": "/team-pics/Sabi1.jpeg"
     },
     {
       "id": "bhairavi",
@@ -55,7 +55,7 @@
       "name": "Krithika",
       "role": "Events Director",
       "bio": "hellooo",
-      "certifications": ["CCP"],
+      "certifications": [""],
       "initials": "KG",
       "rgb": "16,185,129",
       "image": "/team-pics/Placeholder.PNG"
@@ -63,12 +63,22 @@
     {
       "id": "daniel",
       "name": "Daniel",
-      "role": "Developer",
-      "bio": "TBD",
+      "role": "IT Director",
+      "bio": "Master of IT student with industry experience across AWS, CI/CD and backend technologies. Builds and maintains the club's web platform.",
       "certifications": ["CCP"],
       "initials": "SS",
       "rgb": "120, 189, 242",
       "image": "/team-pics/Daniel.PNG"
+    },
+    {
+      "id": "prajwal",
+      "name": "Prajwal",
+      "role": "Education Director",
+      "bio": "TBD",
+      "certifications": [""],
+      "initials": "PG",
+      "rgb": "120, 189, 242",
+      "image": "/team-pics/Placeholder.PNG"
     },
     {
       "id": "shevy",
@@ -96,7 +106,10 @@
     { "memberId": "kaavya" },
     { "memberId": "sabi" },
     { "memberId": "bhairavi" },
-    { "memberId": "suri" }
+    { "memberId": "suri" },
+    {"memberId":"krithika"},
+    {"memberId":"prajwal"},
+    {"memberId":"daniel"}
     
   ],
   "subcommittees": [

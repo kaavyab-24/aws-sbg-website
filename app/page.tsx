@@ -1,13 +1,7 @@
 import { Fragment } from "react";
 import Link from "next/link";
 import Image from "next/image";
-import {
-  ArrowRight,
-  Certificate,
-  Users,
-  Cpu,
-  Handshake,
-} from "@phosphor-icons/react/dist/ssr";
+import { ArrowRight } from "@phosphor-icons/react/dist/ssr";
 import HeroVisualLazy from "@/components/HeroVisualLazy";
 import AnimatedSection from "@/components/AnimatedSection";
 import CountUp from "@/components/CountUp";
@@ -26,13 +20,6 @@ import {
 
 // All the text on this page lives in content/home.ts.
 
-// Icons the "Why join" cards can use (the `icon` value in content/home.ts).
-const featureIcons = {
-  certificate: Certificate,
-  labs: Cpu,
-  people: Users,
-  handshake: Handshake,
-};
 
 export default function HomePage() {
   return (
@@ -164,21 +151,15 @@ export default function HomePage() {
         </AnimatedSection>
         <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
           {whyJoin.cards.map((feat, i) => {
-            const Icon = featureIcons[feat.icon];
             return (
               <AnimatedSection key={feat.title} delay={i * 0.08}>
                 <div
                   className="card-interactive card-glow h-full p-8 rounded-2xl bg-card border-default"
                 >
-                  <div
-                    className="icon-chip w-10 h-10 rounded-xl flex items-center justify-center mb-6"
-                  >
-                    <Icon
-                      size={20}
-                      weight="duotone"
-                      className="text-accent"
-                    />
-                  </div>
+                  {/* Card number: 01, 02, 03… */}
+                  <p className="mb-6 font-mono text-sm font-semibold text-accent">
+                    {String(i + 1).padStart(2, "0")}
+                  </p>
                   <h3
                     className="text-lg font-semibold mb-3 tracking-tight text-primary"
                   >
